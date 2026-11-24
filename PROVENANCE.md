@@ -1,0 +1,42 @@
+# 에셋 출처 (PROVENANCE)
+
+2026-11-24 확인. 근거는 연구실 원래 저장소의 git 이력(커밋 번호), USD 메타데이터와 prim 이름, STEP 머리말, 만든 스크립트,
+제조사 공개 파일과의 바이트·메시 비교다. 근거가 없는 것은 "모름"으로 두고 무엇을 봤는지 적었다. 라이선스 조건은 `NOTICE.md`.
+
+분류: **우리가 만듦**(스크립트 또는 손으로) / **우리 사진·영상** / **공개 CAD·데이터**(제조사·공개 저장소에서 받음) / **모름**.
+
+## car/ (차와 센서)
+
+| 파일 | 무엇 | 분류 | 출처와 근거 |
+|---|---|---|---|
+| `car/vehicles/UNICORN/UNICORN_5.usd` | 조립 레이어(4 KB): 차대 + Mid-360 + 카메라 + NUC를 참조, 메시 없음 | 우리가 만듦 | Isaac Sim에서 만든 레이어(`omni_layer.authoring_layer = ./UNICORN_4.usd`). 원래 저장소 커밋 0db8876 (2026-11-12) |
+| `car/chassis/SRX/SRC_dw.usd` | 차대(Serpent SRX8 계열 1/10 차, 더블 위시본): 몸체, 팔, 쇼크·스프링, 너클, 바퀴(원기둥 메시 + 원기둥 충돌체), 관절, 질량. 배터리·전장은 상자 하나(0.28 × 0.11 × 0.055 m), VESC·모터·서보·배터리 메시는 따로 없음 | 모름 (우리 것으로 보임) | prim 이름이 손으로 친 것이고 오타가 연구실의 다른 차대와 같다(`lear_upper_arm`, `rl_nuckle`). 메타데이터에 만든 도구·작성자·경로 없음. 원래 저장소 9d285a3 (2026-05-29, 메시지 ".")에 처음 나옴, 만든 스크립트 없음. 공개 SRX8 CAD는 찾지 못함(GrabCAD, Serpent). 재질 이름 `Shark`, `Star_Dust`, `Spring_Wood`는 색 이름 사전의 이름 |
+| `car/chassis/SRX/SRC_simple.usd` | 가벼운 차대(11 몸체, 슬라이더 서스펜션), 같은 부품 메시 | 모름 (우리 것으로 보임) | SRC_dw와 같은 부품 메시. 연구실의 2026-05-04 백업(`.usd_backups/20260504-2025/`)에서 복사(원래 저장소 2981694) |
+| `car/materials/tire_compliant.usd` | 타이어 물리 재질(마찰 1, compliant contact) | 우리가 만듦 | 원래 저장소의 `scripts/build_tire_material.py` (9d285a3) |
+| `car/devices/cam/SG2_AR0233C_5200_G2A_H100F1A.usd` | 카메라 외형 | 공개 CAD (제조사) | SENSING Technology 공개 USD(github.com/SENSING-Technology/nvidia-omniverse `Camera Models/SG2-AR0233C-5200-G2A-H100F1A.usd`). 그 파일의 메시 10개 점 수 합 128,400 = 우리 메시 하나의 점 수, 재질 `Looks/body`, `fakra` 같음 |
+| `car/devices/mid360/Mid360.usd` | Livox Mid-360 외형 | 공개 CAD (제조사) | Livox 다운로드 "Mid-360 3D Model"(STEP, 2023-01-10). 받은 파일이 원래 저장소 a2d535c의 `mid-360-asm.stp`와 바이트까지 같음(sha1 1cc217e3…). STEP → OBJ(ImageToStl.com) → USD, 점 87,938개와 재질 mat0–mat3가 그 OBJ와 같음 |
+| `car/devices/nuc/NUC14PRO_slim.usd` | ASUS NUC 14 Pro slim 외형 | 공개 CAD (제조사) | ASUS `NUC14RVK_SYS_Chassis_STEP.zip`의 `NUC14RVK (PRO) chassis external.stp`가 원래 저장소의 `NUC14PRO_slim.stp`와 바이트까지 같음(sha1 730e74a9…). STEP → OBJ(ImageToStl) → USD, 점 164,559개가 OBJ와 같음. 원래 저장소 a2d535c (2026-04-14) |
+| `car/devices/mid360/patterns/mid360-real-centr.csv` | Mid-360 스캔 패턴 80만 광선 | 공개 데이터 (Livox, MIT) | Livox-SDK/livox_laser_simulation `scan_mode/mid360.csv`(sha256 aa1fc08b…)의 방위각 − 180°. `tools/make_mid360_pattern.py`가 바이트까지 같은 파일을 만든다. 같은 파일이 github.com/fratopa/Mid360_simulation_plugin에 라이선스 없이 있고, 원래 저장소의 첫 커밋(50e2d80)이 그쪽에서 가져왔다 |
+| `car/devices/mid360/patterns/LICENSE.livox` | 위 데이터의 MIT 라이선스 전문 | 공개 | github.com/Livox-SDK/livox_laser_simulation `LICENSE` |
+
+차에 Hokuyo 2D 라이다 메시는 없다(레이 캐스트 센서만). Orin, 배터리, VESC 메시도 이 묶음에 없다.
+
+## hall_v2/ (홀 트윈 v2)
+
+45개 PNG는 모두 연구실 결과 폴더(2026-11-23 홀 v2)의 것과 바이트까지 같고, `sim2real`의 파이프라인이 만들었다. 내려받은 텍스처는
+없다(Poly Haven, ambientCG 등 URL이 스크립트에 없고, `hall_v2_assets.py`에 "SimReady / free assets were not searched").
+
+| 파일 | 분류 | 근거 |
+|---|---|---|
+| `hall_v2/textures/wall_elevation*`, `curtain_fabric_*`, `ceiling_board_*`, `assets/door_*/textures/door_leaf_*`, `assets/*/textures/wood_veneer_*` | 우리 영상 | 2026-11-23에 찍은 홀 영상의 프레임을 펴고 조명을 뺀 조각. `sim2real`의 `scripts/scene/hall_textures_from_frames.py`, `hall_v2_wall_elevation.py`, `blender/b2_hall_v2.py`(`PHOTO_MAP`). 사람·얼굴·글자 없음 |
+| `hall_v2/textures/floor_boards_*`, `assets/stage_steps/textures/floor_boards_*` | 우리 영상 + 스크립트 | 결은 영상에서, 판 배치는 `hall_v2_floor_planks.py`가 절차적으로 |
+| `hall_v2/textures/screen_white_*`, `light_lens_*`, `unidentified_grey_*` | 우리가 만듦 (절차적) | `b2_hall_v2.py`의 `MATS` + FFT 잡음 (Blender `bpy`로 저장) |
+| `hall_v2/hall_v2_flat.usda`, `hall_v2/assets/*/*.usda` | 우리가 만듦 | Blender 5.2.4에서 `b2_hall_v2.py`, `hall_v2_assets.py`. 모양은 2026-11-11 라이다 지도와 영상. USD customData `licence = "own work"` |
+| `hall_v2/assets/*/*_tris.npz`, `hall_v2/hall_v2_flat_raycast.npz` | 우리가 만듦 | `hall_v2_assets.py`, `b2_hall_v2.py`가 쓴 삼각형 |
+| `hall_v2/hall_v2_layout.json`, `hall_v2/assets/assets.json` | 우리가 만듦 | `scripts/scene/hall_v2_layout.py` (연구실 내부 경로는 `<lab-internal>/<이름>`으로 바꿈) |
+
+## 그 밖
+
+| 파일 | 분류 | 근거 |
+|---|---|---|
+| `tools/make_mid360_pattern.py`, `make_manifest.sh`, `make_archive.sh`, `README.md`, `NOTICE.md`, `PROVENANCE.md`, `MANIFEST.sha256`, `VERSION` | 우리가 만듦 | 이 저장소 |

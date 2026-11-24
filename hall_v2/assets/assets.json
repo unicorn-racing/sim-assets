@@ -1,0 +1,618 @@
+{
+ "assets": {
+  "stage_steps": {
+   "usd": "assets/stage_steps/stage_steps.usda",
+   "bbox_local_m": [
+    [
+     -0.9,
+     0.0,
+     0.0
+    ],
+    [
+     9.6,
+     3.754,
+     0.618
+    ]
+   ],
+   "triangles": 96,
+   "size_m": [
+    9.6,
+    3.75,
+    0.618
+   ],
+   "risers": 4,
+   "rise_m": 0.154,
+   "tread_m": 0.3,
+   "dims_from": "lidar (riser lines, tread heights)"
+  },
+  "whiteboard_stand_0p88_0p75_1p16": {
+   "usd": "assets/whiteboard_stand_0p88_0p75_1p16/whiteboard_stand_0p88_0p75_1p16.usda",
+   "bbox_local_m": [
+    [
+     -0.6,
+     -0.25,
+     0.0
+    ],
+    [
+     0.6,
+     0.3,
+     1.65
+    ]
+   ],
+   "triangles": 252,
+   "size_m": [
+    1.2,
+    0.55,
+    1.63
+   ],
+   "dims_from": "width/height: lidar extent of the ids; board proportions: frames"
+  },
+  "whiteboard_mobile_0p62_1p2_2p4": {
+   "usd": "assets/whiteboard_mobile_0p62_1p2_2p4/whiteboard_mobile_0p62_1p2_2p4.usda",
+   "bbox_local_m": [
+    [
+     -1.22,
+     -0.25,
+     0.0
+    ],
+    [
+     1.22,
+     0.3,
+     1.87
+    ]
+   ],
+   "triangles": 252,
+   "size_m": [
+    2.44,
+    0.55,
+    1.87
+   ],
+   "dims_from": "width/height: lidar extent of the ids; board proportions: frames"
+  },
+  "round_table_1p5_0p72": {
+   "usd": "assets/round_table_1p5_0p72/round_table_1p5_0p72.usda",
+   "bbox_local_m": [
+    [
+     -0.75,
+     -0.75,
+     0.0
+    ],
+    [
+     0.75,
+     0.75,
+     0.72
+    ]
+   ],
+   "triangles": 204,
+   "size_m": [
+    1.5,
+    1.5,
+    0.72
+   ],
+   "dims_from": "position: lidar cluster (operator desk); diameter/height estimates from frames 21-66"
+  },
+  "fire_extinguisher": {
+   "usd": "assets/fire_extinguisher/fire_extinguisher.usda",
+   "bbox_local_m": [
+    [
+     -0.15,
+     -0.12,
+     0.0
+    ],
+    [
+     0.15,
+     0.12,
+     0.56
+    ]
+   ],
+   "triangles": 132,
+   "size_m": [
+    0.3,
+    0.24,
+    0.56
+   ],
+   "dims_from": "estimate from the frames (3.3 kg class); lidar box height 0.31-0.41 m"
+  },
+  "door_single_2p1_1p18": {
+   "usd": "assets/door_single_2p1_1p18/door_single_2p1_1p18.usda",
+   "bbox_local_m": [
+    [
+     -0.66,
+     -0.07,
+     0.0
+    ],
+    [
+     0.66,
+     0.0,
+     2.17
+    ]
+   ],
+   "triangles": 50,
+   "size_m": [
+    1.32,
+    0.07,
+    2.17
+   ],
+   "leaves": 1,
+   "dims_from": "width: lidar door candidate; height 2.1 m from the frames (door vs wall bands)"
+  },
+  "door_double_2p1_1p65": {
+   "usd": "assets/door_double_2p1_1p65/door_double_2p1_1p65.usda",
+   "bbox_local_m": [
+    [
+     -0.895,
+     -0.082,
+     0.0
+    ],
+    [
+     0.895,
+     0.0,
+     2.17
+    ]
+   ],
+   "triangles": 112,
+   "size_m": [
+    1.79,
+    0.07,
+    2.17
+   ],
+   "leaves": 2,
+   "dims_from": "width: lidar door candidate; height 2.1 m from the frames (door vs wall bands)"
+  },
+  "door_double_2p1_1p8": {
+   "usd": "assets/door_double_2p1_1p8/door_double_2p1_1p8.usda",
+   "bbox_local_m": [
+    [
+     -0.97,
+     -0.082,
+     0.0
+    ],
+    [
+     0.97,
+     0.0,
+     2.17
+    ]
+   ],
+   "triangles": 112,
+   "size_m": [
+    1.94,
+    0.07,
+    2.17
+   ],
+   "leaves": 2,
+   "dims_from": "width: lidar door candidate; height 2.1 m from the frames (door vs wall bands)"
+  },
+  "door_single_2p1_0p8": {
+   "usd": "assets/door_single_2p1_0p8/door_single_2p1_0p8.usda",
+   "bbox_local_m": [
+    [
+     -0.47,
+     -0.07,
+     0.0
+    ],
+    [
+     0.47,
+     0.0,
+     2.17
+    ]
+   ],
+   "triangles": 50,
+   "size_m": [
+    0.94,
+    0.07,
+    2.17
+   ],
+   "leaves": 1,
+   "dims_from": "width: lidar door candidate; height 2.1 m from the frames (door vs wall bands)"
+  },
+  "ring_fixture_2p0": {
+   "usd": "assets/ring_fixture_2p0/ring_fixture_2p0.usda",
+   "bbox_local_m": [
+    [
+     -1.06,
+     -1.06,
+     -0.057
+    ],
+    [
+     1.06,
+     1.06,
+     0.4
+    ]
+   ],
+   "triangles": 1020,
+   "size_m": [
+    2.0,
+    2.0,
+    0.46
+   ],
+   "dims_from": "centre: lidar arcs; diameter/height: estimate from frames 928-972"
+  },
+  "light_batten_5p4_4": {
+   "usd": "assets/light_batten_5p4_4/light_batten_5p4_4.usda",
+   "bbox_local_m": [
+    [
+     -2.7,
+     -0.138,
+     -0.4
+    ],
+    [
+     2.7,
+     0.04,
+     0.04
+    ]
+   ],
+   "triangles": 268,
+   "size_m": [
+    5.4,
+    0.18,
+    0.44
+   ],
+   "dims_from": "length: lidar; spots per bar: frames"
+  },
+  "light_batten_6p42_8": {
+   "usd": "assets/light_batten_6p42_8/light_batten_6p42_8.usda",
+   "bbox_local_m": [
+    [
+     -3.21,
+     -0.138,
+     -0.4
+    ],
+    [
+     3.21,
+     0.04,
+     0.04
+    ]
+   ],
+   "triangles": 524,
+   "size_m": [
+    6.42,
+    0.18,
+    0.44
+   ],
+   "dims_from": "length: lidar; spots per bar: frames"
+  },
+  "screen_case_6p72": {
+   "usd": "assets/screen_case_6p72/screen_case_6p72.usda",
+   "bbox_local_m": [
+    [
+     -3.36,
+     -0.12,
+     0.0
+    ],
+    [
+     3.36,
+     0.13,
+     0.25
+    ]
+   ],
+   "triangles": 12,
+   "size_m": [
+    6.72,
+    0.25,
+    0.25
+   ],
+   "dims_from": "length: lidar panel; section 0.25 m estimate"
+  }
+ },
+ "placements": [
+  {
+   "inst": "stage",
+   "asset": "stage_steps",
+   "params": {
+    "a_range": [
+     3.0,
+     12.6
+    ],
+    "riser_b": [
+     15.89,
+     16.19,
+     16.49,
+     16.77
+    ],
+    "rise_m": 0.15448909342461464,
+    "tread_depth_m": 0.2999999999999936,
+    "b_back": 19.643890444555744,
+    "west_steps": true
+   },
+   "pos": [
+    6.91488843585164,
+    14.617674846559055,
+    0.0
+   ],
+   "yaw_deg": -14.625,
+   "lidar_ids": [
+    "O293",
+    "O294",
+    "O295",
+    "O296",
+    "O312",
+    "O351",
+    "O362"
+   ],
+   "asset_key": "stage_steps"
+  },
+  {
+   "inst": "whiteboard_stand",
+   "asset": "whiteboard_stand",
+   "params": {
+    "width": 1.16,
+    "board_h": 0.75,
+    "board_bottom": 0.88
+   },
+   "pos": [
+    20.590384622363253,
+    14.984893442523848,
+    0.0
+   ],
+   "yaw_deg": -14.625,
+   "lidar_ids": [
+    "O255",
+    "O265"
+   ],
+   "lidar_extent_ab": [
+    1.3861800615389885,
+    0.450473221159271
+   ],
+   "wall": "north",
+   "asset_key": "whiteboard_stand_0p88_0p75_1p16"
+  },
+  {
+   "inst": "whiteboard_mobile",
+   "asset": "whiteboard_mobile",
+   "params": {
+    "width": 2.4,
+    "board_h": 1.2,
+    "board_bottom": 0.62
+   },
+   "pos": [
+    14.201656723780054,
+    -7.456147707763454,
+    0.0
+   ],
+   "yaw_deg": 165.37500000000003,
+   "lidar_ids": [
+    "O275",
+    "O276",
+    "O299"
+   ],
+   "lidar_extent_ab": [
+    2.595819722373914,
+    0.7057743024341705
+   ],
+   "wall": "south",
+   "asset_key": "whiteboard_mobile_0p62_1p2_2p4"
+  },
+  {
+   "inst": "round_table",
+   "asset": "round_table",
+   "params": {
+    "diameter": 1.5,
+    "height": 0.72
+   },
+   "pos": [
+    0.993679532741288,
+    1.7873346216026744,
+    0.0
+   ],
+   "yaw_deg": 75.375,
+   "lidar_ids": [
+    "O315",
+    "O319",
+    "O321",
+    "O322",
+    "O323",
+    "O324"
+   ],
+   "lidar_extent_ab": [
+    2.5109140838093365,
+    2.469420296172192
+   ],
+   "wall": "west",
+   "asset_key": "round_table_1p5_0p72"
+  },
+  {
+   "inst": "extinguisher_0",
+   "asset": "fire_extinguisher",
+   "params": {},
+   "pos": [
+    17.69965159526211,
+    -2.9171247253663424,
+    0.0
+   ],
+   "yaw_deg": -104.625,
+   "lidar_ids": [
+    "O287"
+   ],
+   "wall": "east",
+   "asset_key": "fire_extinguisher"
+  },
+  {
+   "inst": "extinguisher_1",
+   "asset": "fire_extinguisher",
+   "params": {},
+   "pos": [
+    17.213804952585107,
+    -6.91344542660692,
+    0.0
+   ],
+   "yaw_deg": -104.625,
+   "lidar_ids": [
+    "O291"
+   ],
+   "wall": "east",
+   "asset_key": "fire_extinguisher"
+  },
+  {
+   "inst": "extinguisher_2",
+   "asset": "fire_extinguisher",
+   "params": {},
+   "pos": [
+    16.961009239566273,
+    -8.068733117024712,
+    0.0
+   ],
+   "yaw_deg": -104.625,
+   "lidar_ids": [
+    "O292"
+   ],
+   "wall": "east",
+   "asset_key": "fire_extinguisher"
+  },
+  {
+   "inst": "door_N1",
+   "asset": "door_single",
+   "params": {
+    "width": 1.18,
+    "height": 2.1
+   },
+   "pos": [
+    20.722106091607504,
+    14.894322774999594,
+    0.0
+   ],
+   "yaw_deg": -14.625,
+   "lidar": "D00/D06 (medium)",
+   "wall": "north",
+   "asset_key": "door_single_2p1_1p18"
+  },
+  {
+   "inst": "door_S1",
+   "asset": "door_double",
+   "params": {
+    "width": 1.65,
+    "height": 2.1
+   },
+   "pos": [
+    4.685416439384895,
+    -7.847371897884681,
+    0.0
+   ],
+   "yaw_deg": 165.37500000000003,
+   "lidar": "D02/D08 (medium)",
+   "wall": "south",
+   "asset_key": "door_double_2p1_1p65"
+  },
+  {
+   "inst": "door_S2",
+   "asset": "door_double",
+   "params": {
+    "width": 1.8,
+    "height": 2.1
+   },
+   "pos": [
+    0.23868624002244332,
+    -3.9567553999451803,
+    0.0
+   ],
+   "yaw_deg": 165.37500000000003,
+   "lidar": "D01/D05 (low; the chair store, open in frame 0)",
+   "wall": "south",
+   "asset_key": "door_double_2p1_1p8"
+  },
+  {
+   "inst": "door_S3",
+   "asset": "door_single",
+   "params": {
+    "width": 0.8,
+    "height": 2.1
+   },
+   "pos": [
+    10.088785498022045,
+    -9.022480417078445,
+    0.0
+   ],
+   "yaw_deg": 165.37500000000003,
+   "lidar": "D07 (low)",
+   "wall": "south",
+   "asset_key": "door_single_2p1_0p8"
+  },
+  {
+   "inst": "ring_0",
+   "asset": "ring_fixture",
+   "params": {
+    "diameter": 2.0
+   },
+   "pos": [
+    10.625466213350581,
+    8.44064379943528,
+    6.35
+   ],
+   "yaw_deg": 0.0,
+   "asset_key": "ring_fixture_2p0"
+  },
+  {
+   "inst": "ring_1",
+   "asset": "ring_fixture",
+   "params": {
+    "diameter": 2.0
+   },
+   "pos": [
+    9.449262019445078,
+    3.7351636226372635,
+    6.35
+   ],
+   "yaw_deg": 0.0,
+   "asset_key": "ring_fixture_2p0"
+  },
+  {
+   "inst": "batten_0",
+   "asset": "light_batten",
+   "params": {
+    "length": 5.4,
+    "spots": 4
+   },
+   "pos": [
+    11.59755878485894,
+    12.16590030502228,
+    6.45
+   ],
+   "yaw_deg": -14.625,
+   "asset_key": "light_batten_5p4_4"
+  },
+  {
+   "inst": "batten_1",
+   "asset": "light_batten",
+   "params": {
+    "length": 5.4,
+    "spots": 4
+   },
+   "pos": [
+    7.191580765944433,
+    -4.718703856664252,
+    6.45
+   ],
+   "yaw_deg": -14.625,
+   "asset_key": "light_batten_5p4_4"
+  },
+  {
+   "inst": "batten_2",
+   "asset": "light_batten",
+   "params": {
+    "length": 6.42,
+    "spots": 8
+   },
+   "pos": [
+    12.629825662693932,
+    16.08215171331118,
+    4.15
+   ],
+   "yaw_deg": -14.625,
+   "asset_key": "light_batten_6p42_8"
+  },
+  {
+   "inst": "screen_case",
+   "asset": "screen_case",
+   "params": {
+    "length": 6.72
+   },
+   "pos": [
+    12.675944764602743,
+    16.246397186614075,
+    4.298901528365171
+   ],
+   "yaw_deg": -14.625,
+   "note": "screen rolled up as in the video; the 11-11 lidar saw it down (1.92-4.30 m)",
+   "asset_key": "screen_case_6p72"
+  }
+ ]
+}

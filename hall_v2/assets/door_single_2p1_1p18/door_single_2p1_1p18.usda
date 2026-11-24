@@ -1,0 +1,292 @@
+#usda 1.0
+(
+    defaultPrim = "door_single_2p1_1p18"
+    doc = "Blender v5.2.4 LTS"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "door_single_2p1_1p18" (
+    prepend apiSchemas = ["ColorSpaceAPI"]
+    customData = {
+        dictionary Blender = {
+            bool generated = 1
+        }
+        dictionary racing_isaac_sim = {
+            string asset = "door_single_2p1_1p18"
+            string dims_from = "width: lidar door candidate; height 2.1 m from the frames (door vs wall bands)"
+            string leaves = "1"
+            string licence = "own work"
+            string size_m = "[1.32, 0.07, 2.17]"
+            string source = "bpy, blender/hall_v2_assets.py"
+        }
+    }
+)
+{
+    uniform token colorSpace:name = "lin_rec709_scene"
+
+    def Xform "door_single_2p1_1p18"
+    {
+        custom string userProperties:blender:object_name = "door_single_2p1_1p18"
+
+        def Xform "casing_top"
+        {
+            custom string userProperties:blender:object_name = "casing_top"
+
+            def Mesh "casing_top" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-0.59, -0.03, 2.1), (0.59, 0, 2.17)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </door_single_2p1_1p18/_materials/door_casing>
+                normal3f[] normals = [(0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.59, -0.03, 2.1), (0.59, -0.03, 2.1), (0.59, 0, 2.1), (-0.59, 0, 2.1), (-0.59, -0.03, 2.17), (0.59, -0.03, 2.17), (0.59, 0, 2.17), (-0.59, 0, 2.17)]
+                texCoord2f[] primvars:st = [(-0.59, -0.03), (-0.59, 2.1), (-0.03, 2.1), (0.59, -0.03), (0.59, 2.1), (-0.03, 2.1), (0.59, 0), (0, 2.1), (0.59, 2.1), (-0.59, 0), (-0.59, 2.1), (0, 2.1), (-0.59, -0.03), (-0.59, 2.17), (-0.03, 2.17), (0.59, -0.03), (0.59, 2.17), (-0.03, 2.17), (0.59, 0), (0, 2.17), (0.59, 2.17), (-0.59, 0), (-0.59, 2.17), (0, 2.17)] (
+                    interpolation = "faceVarying"
+                )
+                int[] primvars:st:indices = [0, 9, 6, 3, 12, 15, 18, 21, 1, 4, 16, 13, 5, 7, 19, 17, 8, 10, 22, 20, 11, 2, 14, 23]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "casing_top"
+            }
+        }
+
+        def Xform "leaf_0"
+        {
+            custom string userProperties:blender:object_name = "leaf_0"
+
+            def Mesh "leaf_0" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-0.59, -0.012, 0), (0.59, -0.012, 2.1)]
+                int[] faceVertexCounts = [4]
+                int[] faceVertexIndices = [0, 1, 2, 3]
+                rel material:binding = </door_single_2p1_1p18/_materials/door_leaf>
+                normal3f[] normals = [(0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.59, -0.012, 0), (0.59, -0.012, 0), (0.59, -0.012, 2.1), (-0.59, -0.012, 2.1)]
+                texCoord2f[] primvars:st = [(0, 0), (0.5, 0), (0.5, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                int[] primvars:st:indices = [0, 1, 2, 3]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "leaf_0"
+            }
+        }
+
+        def Xform "casing_r"
+        {
+            custom string userProperties:blender:object_name = "casing_r"
+
+            def Mesh "casing_r" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(0.59, -0.03, 0), (0.66, 0, 2.17)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </door_single_2p1_1p18/_materials/door_casing>
+                normal3f[] normals = [(0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(0.59, -0.03, 0), (0.66, -0.03, 0), (0.66, 0, 0), (0.59, 0, 0), (0.59, -0.03, 2.17), (0.66, -0.03, 2.17), (0.66, 0, 2.17), (0.59, 0, 2.17)]
+                texCoord2f[] primvars:st = [(0.59, -0.03), (0.59, 0), (-0.03, 0), (0.66, -0.03), (0.66, 0), (-0.03, 0), (0, 0), (0.66, 0), (0.59, 0), (0, 0), (0.59, -0.03), (0.59, 2.17), (-0.03, 2.17), (0.66, -0.03), (0.66, 2.17), (-0.03, 2.17), (0.66, 0), (0, 2.17), (0.66, 2.17), (0.59, 0), (0.59, 2.17), (0, 2.17)] (
+                    interpolation = "faceVarying"
+                )
+                int[] primvars:st:indices = [0, 8, 7, 3, 10, 13, 16, 19, 1, 4, 14, 11, 5, 6, 17, 15, 7, 8, 20, 18, 9, 2, 12, 21]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "casing_r"
+            }
+        }
+
+        def Xform "casing_l"
+        {
+            custom string userProperties:blender:object_name = "casing_l"
+
+            def Mesh "casing_l" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-0.66, -0.03, 0), (-0.59, 0, 2.17)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </door_single_2p1_1p18/_materials/door_casing>
+                normal3f[] normals = [(0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.66, -0.03, 0), (-0.59, -0.03, 0), (-0.59, 0, 0), (-0.66, 0, 0), (-0.66, -0.03, 2.17), (-0.59, -0.03, 2.17), (-0.59, 0, 2.17), (-0.66, 0, 2.17)]
+                texCoord2f[] primvars:st = [(-0.66, -0.03), (-0.66, 0), (-0.03, 0), (-0.59, -0.03), (-0.59, 0), (-0.03, 0), (0, 0), (-0.59, 0), (-0.66, 0), (0, 0), (-0.66, -0.03), (-0.66, 2.17), (-0.03, 2.17), (-0.59, -0.03), (-0.59, 2.17), (-0.03, 2.17), (-0.59, 0), (0, 2.17), (-0.59, 2.17), (-0.66, 0), (-0.66, 2.17), (0, 2.17)] (
+                    interpolation = "faceVarying"
+                )
+                int[] primvars:st:indices = [0, 8, 7, 3, 10, 13, 16, 19, 1, 4, 14, 11, 5, 6, 17, 15, 7, 8, 20, 18, 9, 2, 12, 21]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "casing_l"
+            }
+        }
+
+        def Xform "lever"
+        {
+            custom string userProperties:blender:object_name = "lever"
+
+            def Mesh "lever" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-0.53, -0.07, 1), (-0.39, -0.05, 1.02)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </door_single_2p1_1p18/_materials/steel>
+                normal3f[] normals = [(0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0.99999994, 0, 0), (0.99999994, 0, 0), (0.99999994, 0, 0), (0.99999994, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (-0.99999994, 0, 0), (-0.99999994, 0, 0), (-0.99999994, 0, 0), (-0.99999994, 0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.53, -0.07, 1), (-0.39, -0.07, 1), (-0.39, -0.05, 1), (-0.53, -0.05, 1), (-0.53, -0.07, 1.02), (-0.39, -0.07, 1.02), (-0.39, -0.05, 1.02), (-0.53, -0.05, 1.02)]
+                texCoord2f[] primvars:st = [(-0.53, -0.07), (-0.53, 1), (-0.07, 1), (-0.39, -0.07), (-0.39, 1), (-0.07, 1), (-0.39, -0.05), (-0.05, 1), (-0.39, 1), (-0.53, -0.05), (-0.53, 1), (-0.05, 1), (-0.53, -0.07), (-0.53, 1.02), (-0.07, 1.02), (-0.39, -0.07), (-0.39, 1.02), (-0.07, 1.02), (-0.39, -0.05), (-0.05, 1.02), (-0.39, 1.02), (-0.53, -0.05), (-0.53, 1.02), (-0.05, 1.02)] (
+                    interpolation = "faceVarying"
+                )
+                int[] primvars:st:indices = [0, 9, 6, 3, 12, 15, 18, 21, 1, 4, 16, 13, 5, 7, 19, 17, 8, 10, 22, 20, 11, 2, 14, 23]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "lever"
+            }
+        }
+    }
+
+    def Scope "_materials"
+    {
+        def Material "door_casing" (
+            prepend apiSchemas = ["ColorSpaceAPI"]
+        )
+        {
+            uniform token colorSpace:name = "lin_rec709_scene"
+            token outputs:surface.connect = </door_single_2p1_1p18/_materials/door_casing/Principled_BSDF.outputs:surface>
+            custom string userProperties:blender:data_name = "door_casing"
+
+            def Shader "Principled_BSDF"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0.03
+                color3f inputs:diffuseColor = (0.17064494, 0.063723795, 0.024515014)
+                float inputs:ior = 1.5
+                float inputs:metallic = 0
+                float inputs:opacity = 1
+                float inputs:roughness = 0.45
+                float inputs:specular = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "door_leaf" (
+            prepend apiSchemas = ["ColorSpaceAPI"]
+        )
+        {
+            uniform token colorSpace:name = "lin_rec709_scene"
+            token outputs:surface.connect = </door_single_2p1_1p18/_materials/door_leaf/Principled_BSDF.outputs:surface>
+            custom string userProperties:blender:data_name = "door_leaf"
+
+            def Shader "Principled_BSDF"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0.03
+                color3f inputs:diffuseColor.connect = </door_single_2p1_1p18/_materials/door_leaf/Image_Texture.outputs:rgb>
+                float inputs:ior = 1.5
+                float inputs:metallic = 0
+                normal3f inputs:normal.connect = </door_single_2p1_1p18/_materials/door_leaf/Image_Texture_002.outputs:rgb>
+                float inputs:opacity = 1
+                float inputs:roughness.connect = </door_single_2p1_1p18/_materials/door_leaf/Image_Texture_001.outputs:r>
+                float inputs:specular = 0.5
+                token outputs:surface
+            }
+
+            def Shader "Image_Texture" (
+                prepend apiSchemas = ["ColorSpaceAPI"]
+            )
+            {
+                uniform token colorSpace:name = "srgb_rec709_display"
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @textures/door_leaf_albedo.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </door_single_2p1_1p18/_materials/door_leaf/uvmap.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "uvmap"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Image_Texture_001" (
+                prepend apiSchemas = ["ColorSpaceAPI"]
+            )
+            {
+                uniform token colorSpace:name = "data"
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @textures/door_leaf_roughness.png@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </door_single_2p1_1p18/_materials/door_leaf/uvmap.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "Image_Texture_002" (
+                prepend apiSchemas = ["ColorSpaceAPI"]
+            )
+            {
+                uniform token colorSpace:name = "data"
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, -1)
+                asset inputs:file = @textures/door_leaf_normal.png@
+                float4 inputs:scale = (2, 2, 2, 2)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </door_single_2p1_1p18/_materials/door_leaf/uvmap.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "steel" (
+            prepend apiSchemas = ["ColorSpaceAPI"]
+        )
+        {
+            uniform token colorSpace:name = "lin_rec709_scene"
+            token outputs:surface.connect = </door_single_2p1_1p18/_materials/steel/Principled_BSDF.outputs:surface>
+            custom string userProperties:blender:data_name = "steel"
+
+            def Shader "Principled_BSDF"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0.03
+                color3f inputs:diffuseColor = (0.52252156, 0.52252156, 0.53823555)
+                float inputs:ior = 1.5
+                float inputs:metallic = 1
+                float inputs:opacity = 1
+                float inputs:roughness = 0.25
+                float inputs:specular = 0.5
+                token outputs:surface
+            }
+        }
+    }
+}
+

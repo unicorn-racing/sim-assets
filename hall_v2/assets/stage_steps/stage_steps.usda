@@ -1,0 +1,404 @@
+#usda 1.0
+(
+    defaultPrim = "stage_steps"
+    doc = "Blender v5.2.4 LTS"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "stage_steps" (
+    prepend apiSchemas = ["ColorSpaceAPI"]
+    customData = {
+        dictionary Blender = {
+            bool generated = 1
+        }
+        dictionary racing_isaac_sim = {
+            string asset = "stage_steps"
+            string dims_from = "lidar (riser lines, tread heights)"
+            string licence = "own work"
+            string rise_m = "0.154"
+            string risers = "4"
+            string size_m = "[9.6, 3.75, 0.618]"
+            string source = "bpy, blender/hall_v2_assets.py"
+            string tread_m = "0.3"
+        }
+    }
+)
+{
+    uniform token colorSpace:name = "lin_rec709_scene"
+
+    def Xform "stage_steps"
+    {
+        custom string userProperties:blender:object_name = "stage_steps"
+
+        def Xform "step_0_tread"
+        {
+            custom string userProperties:blender:object_name = "step_0_tread"
+
+            def Mesh "step_0_tread" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-0.9, 0, 0.13448909), (9.6, 3.7538905, 0.1544891)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </stage_steps/_materials/stage_wood>
+                normal3f[] normals = [(0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.9, 0, 0.13448909), (9.6, 0, 0.13448909), (9.6, 3.7538905, 0.13448909), (-0.9, 3.7538905, 0.13448909), (-0.9, 0, 0.1544891), (9.6, 0, 0.1544891), (9.6, 3.7538905, 0.1544891), (-0.9, 3.7538905, 0.1544891)]
+                texCoord2f[] primvars:st = [(-0.9, 0), (-0.9, 0.13448909), (0, 0.13448909), (9.6, 0), (9.6, 0.13448909), (0, 0.13448909), (9.6, 3.7538905), (3.7538905, 0.13448909), (9.6, 0.13448909), (-0.9, 3.7538905), (-0.9, 0.13448909), (3.7538905, 0.13448909), (-0.9, 0), (-0.9, 0.1544891), (0, 0.1544891), (9.6, 0), (9.6, 0.1544891), (0, 0.1544891), (9.6, 3.7538905), (3.7538905, 0.1544891), (9.6, 0.1544891), (-0.9, 3.7538905), (-0.9, 0.1544891), (3.7538905, 0.1544891)] (
+                    interpolation = "faceVarying"
+                )
+                int[] primvars:st:indices = [0, 9, 6, 3, 12, 15, 18, 21, 1, 4, 16, 13, 5, 7, 19, 17, 8, 10, 22, 20, 11, 2, 14, 23]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "step_0_tread"
+            }
+        }
+
+        def Xform "step_2_tread"
+        {
+            custom string userProperties:blender:object_name = "step_2_tread"
+
+            def Mesh "step_2_tread" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-0.3, 0.6, 0.4434673), (9.6, 3.7538905, 0.46346727)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </stage_steps/_materials/stage_wood>
+                normal3f[] normals = [(0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, -0.99999994, 0), (0, -0.99999994, 0), (0, -0.99999994, 0), (0, -0.99999994, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (0, 0.99999994, 0), (0, 0.99999994, 0), (0, 0.99999994, 0), (0, 0.99999994, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.3, 0.6, 0.4434673), (9.6, 0.6, 0.4434673), (9.6, 3.7538905, 0.4434673), (-0.3, 3.7538905, 0.4434673), (-0.3, 0.6, 0.46346727), (9.6, 0.6, 0.46346727), (9.6, 3.7538905, 0.46346727), (-0.3, 3.7538905, 0.46346727)]
+                texCoord2f[] primvars:st = [(-0.3, 0.6), (-0.3, 0.4434673), (0.6, 0.4434673), (9.6, 0.6), (9.6, 0.4434673), (0.6, 0.4434673), (9.6, 3.7538905), (3.7538905, 0.4434673), (9.6, 0.4434673), (-0.3, 3.7538905), (-0.3, 0.4434673), (3.7538905, 0.4434673), (-0.3, 0.6), (-0.3, 0.46346727), (0.6, 0.46346727), (9.6, 0.6), (9.6, 0.46346727), (0.6, 0.46346727), (9.6, 3.7538905), (3.7538905, 0.46346727), (9.6, 0.46346727), (-0.3, 3.7538905), (-0.3, 0.46346727), (3.7538905, 0.46346727)] (
+                    interpolation = "faceVarying"
+                )
+                int[] primvars:st:indices = [0, 9, 6, 3, 12, 15, 18, 21, 1, 4, 16, 13, 5, 7, 19, 17, 8, 10, 22, 20, 11, 2, 14, 23]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "step_2_tread"
+            }
+        }
+
+        def Xform "step_3_tread"
+        {
+            custom string userProperties:blender:object_name = "step_3_tread"
+
+            def Mesh "step_3_tread" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(0, 0.88, 0.59795636), (9.6, 3.7538905, 0.6179564)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </stage_steps/_materials/stage_wood>
+                normal3f[] normals = [(0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(0, 0.88, 0.59795636), (9.6, 0.88, 0.59795636), (9.6, 3.7538905, 0.59795636), (0, 3.7538905, 0.59795636), (0, 0.88, 0.6179564), (9.6, 0.88, 0.6179564), (9.6, 3.7538905, 0.6179564), (0, 3.7538905, 0.6179564)]
+                texCoord2f[] primvars:st = [(0, 0.88), (0, 0.59795636), (0.88, 0.59795636), (9.6, 0.88), (9.6, 0.59795636), (0.88, 0.59795636), (9.6, 3.7538905), (3.7538905, 0.59795636), (9.6, 0.59795636), (0, 3.7538905), (0, 0.59795636), (3.7538905, 0.59795636), (0, 0.88), (0, 0.6179564), (0.88, 0.6179564), (9.6, 0.88), (9.6, 0.6179564), (0.88, 0.6179564), (9.6, 3.7538905), (3.7538905, 0.6179564), (9.6, 0.6179564), (0, 3.7538905), (0, 0.6179564), (3.7538905, 0.6179564)] (
+                    interpolation = "faceVarying"
+                )
+                int[] primvars:st:indices = [0, 9, 6, 3, 12, 15, 18, 21, 1, 4, 16, 13, 5, 7, 19, 17, 8, 10, 22, 20, 11, 2, 14, 23]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "step_3_tread"
+            }
+        }
+
+        def Xform "step_1_tread"
+        {
+            custom string userProperties:blender:object_name = "step_1_tread"
+
+            def Mesh "step_1_tread" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-0.6, 0.3, 0.2889782), (9.6, 3.7538905, 0.3089782)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </stage_steps/_materials/stage_wood>
+                normal3f[] normals = [(0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.6, 0.3, 0.2889782), (9.6, 0.3, 0.2889782), (9.6, 3.7538905, 0.2889782), (-0.6, 3.7538905, 0.2889782), (-0.6, 0.3, 0.3089782), (9.6, 0.3, 0.3089782), (9.6, 3.7538905, 0.3089782), (-0.6, 3.7538905, 0.3089782)]
+                texCoord2f[] primvars:st = [(-0.6, 0.3), (-0.6, 0.2889782), (0.3, 0.2889782), (9.6, 0.3), (9.6, 0.2889782), (0.3, 0.2889782), (9.6, 3.7538905), (3.7538905, 0.2889782), (9.6, 0.2889782), (-0.6, 3.7538905), (-0.6, 0.2889782), (3.7538905, 0.2889782), (-0.6, 0.3), (-0.6, 0.3089782), (0.3, 0.3089782), (9.6, 0.3), (9.6, 0.3089782), (0.3, 0.3089782), (9.6, 3.7538905), (3.7538905, 0.3089782), (9.6, 0.3089782), (-0.6, 3.7538905), (-0.6, 0.3089782), (3.7538905, 0.3089782)] (
+                    interpolation = "faceVarying"
+                )
+                int[] primvars:st:indices = [0, 9, 6, 3, 12, 15, 18, 21, 1, 4, 16, 13, 5, 7, 19, 17, 8, 10, 22, 20, 11, 2, 14, 23]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "step_1_tread"
+            }
+        }
+
+        def Xform "step_2_riser"
+        {
+            custom string userProperties:blender:object_name = "step_2_riser"
+
+            def Mesh "step_2_riser" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-0.3, 0.6, 0.3089782), (9.6, 3.7538905, 0.4434673)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </stage_steps/_materials/stage_riser>
+                normal3f[] normals = [(0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.3, 0.6, 0.3089782), (9.6, 0.6, 0.3089782), (9.6, 3.7538905, 0.3089782), (-0.3, 3.7538905, 0.3089782), (-0.3, 0.6, 0.4434673), (9.6, 0.6, 0.4434673), (9.6, 3.7538905, 0.4434673), (-0.3, 3.7538905, 0.4434673)]
+                texCoord2f[] primvars:st = [(-0.3, 0.6), (-0.3, 0.3089782), (0.6, 0.3089782), (9.6, 0.6), (9.6, 0.3089782), (0.6, 0.3089782), (9.6, 3.7538905), (3.7538905, 0.3089782), (9.6, 0.3089782), (-0.3, 3.7538905), (-0.3, 0.3089782), (3.7538905, 0.3089782), (-0.3, 0.6), (-0.3, 0.4434673), (0.6, 0.4434673), (9.6, 0.6), (9.6, 0.4434673), (0.6, 0.4434673), (9.6, 3.7538905), (3.7538905, 0.4434673), (9.6, 0.4434673), (-0.3, 3.7538905), (-0.3, 0.4434673), (3.7538905, 0.4434673)] (
+                    interpolation = "faceVarying"
+                )
+                int[] primvars:st:indices = [0, 9, 6, 3, 12, 15, 18, 21, 1, 4, 16, 13, 5, 7, 19, 17, 8, 10, 22, 20, 11, 2, 14, 23]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "step_2_riser"
+            }
+        }
+
+        def Xform "step_1_riser"
+        {
+            custom string userProperties:blender:object_name = "step_1_riser"
+
+            def Mesh "step_1_riser" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-0.6, 0.3, 0.1544891), (9.6, 3.7538905, 0.2889782)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </stage_steps/_materials/stage_riser>
+                normal3f[] normals = [(0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.6, 0.3, 0.1544891), (9.6, 0.3, 0.1544891), (9.6, 3.7538905, 0.1544891), (-0.6, 3.7538905, 0.1544891), (-0.6, 0.3, 0.2889782), (9.6, 0.3, 0.2889782), (9.6, 3.7538905, 0.2889782), (-0.6, 3.7538905, 0.2889782)]
+                texCoord2f[] primvars:st = [(-0.6, 0.3), (-0.6, 0.1544891), (0.3, 0.1544891), (9.6, 0.3), (9.6, 0.1544891), (0.3, 0.1544891), (9.6, 3.7538905), (3.7538905, 0.1544891), (9.6, 0.1544891), (-0.6, 3.7538905), (-0.6, 0.1544891), (3.7538905, 0.1544891), (-0.6, 0.3), (-0.6, 0.2889782), (0.3, 0.2889782), (9.6, 0.3), (9.6, 0.2889782), (0.3, 0.2889782), (9.6, 3.7538905), (3.7538905, 0.2889782), (9.6, 0.2889782), (-0.6, 3.7538905), (-0.6, 0.2889782), (3.7538905, 0.2889782)] (
+                    interpolation = "faceVarying"
+                )
+                int[] primvars:st:indices = [0, 9, 6, 3, 12, 15, 18, 21, 1, 4, 16, 13, 5, 7, 19, 17, 8, 10, 22, 20, 11, 2, 14, 23]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "step_1_riser"
+            }
+        }
+
+        def Xform "step_0_riser"
+        {
+            custom string userProperties:blender:object_name = "step_0_riser"
+
+            def Mesh "step_0_riser" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-0.9, 0, 0), (9.6, 3.7538905, 0.13448909)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </stage_steps/_materials/stage_riser>
+                normal3f[] normals = [(0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.9, 0, 0), (9.6, 0, 0), (9.6, 3.7538905, 0), (-0.9, 3.7538905, 0), (-0.9, 0, 0.13448909), (9.6, 0, 0.13448909), (9.6, 3.7538905, 0.13448909), (-0.9, 3.7538905, 0.13448909)]
+                texCoord2f[] primvars:st = [(-0.9, 0), (0, 0), (9.6, 0), (0, 0), (9.6, 3.7538905), (3.7538905, 0), (9.6, 0), (-0.9, 3.7538905), (-0.9, 0), (3.7538905, 0), (-0.9, 0), (-0.9, 0.13448909), (0, 0.13448909), (9.6, 0), (9.6, 0.13448909), (0, 0.13448909), (9.6, 3.7538905), (3.7538905, 0.13448909), (9.6, 0.13448909), (-0.9, 3.7538905), (-0.9, 0.13448909), (3.7538905, 0.13448909)] (
+                    interpolation = "faceVarying"
+                )
+                int[] primvars:st:indices = [0, 7, 4, 2, 10, 13, 16, 19, 0, 2, 14, 11, 3, 5, 17, 15, 6, 8, 20, 18, 9, 1, 12, 21]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "step_0_riser"
+            }
+        }
+
+        def Xform "step_3_riser"
+        {
+            custom string userProperties:blender:object_name = "step_3_riser"
+
+            def Mesh "step_3_riser" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(0, 0.88, 0.46346727), (9.6, 3.7538905, 0.59795636)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </stage_steps/_materials/stage_riser>
+                normal3f[] normals = [(0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0.99999994, 0, 0), (0.99999994, 0, 0), (0.99999994, 0, 0), (0.99999994, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (-0.99999994, 0, 0), (-0.99999994, 0, 0), (-0.99999994, 0, 0), (-0.99999994, 0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(0, 0.88, 0.46346727), (9.6, 0.88, 0.46346727), (9.6, 3.7538905, 0.46346727), (0, 3.7538905, 0.46346727), (0, 0.88, 0.59795636), (9.6, 0.88, 0.59795636), (9.6, 3.7538905, 0.59795636), (0, 3.7538905, 0.59795636)]
+                texCoord2f[] primvars:st = [(0, 0.88), (0, 0.46346727), (0.88, 0.46346727), (9.6, 0.88), (9.6, 0.46346727), (0.88, 0.46346727), (9.6, 3.7538905), (3.7538905, 0.46346727), (9.6, 0.46346727), (0, 3.7538905), (0, 0.46346727), (3.7538905, 0.46346727), (0, 0.88), (0, 0.59795636), (0.88, 0.59795636), (9.6, 0.88), (9.6, 0.59795636), (0.88, 0.59795636), (9.6, 3.7538905), (3.7538905, 0.59795636), (9.6, 0.59795636), (0, 3.7538905), (0, 0.59795636), (3.7538905, 0.59795636)] (
+                    interpolation = "faceVarying"
+                )
+                int[] primvars:st:indices = [0, 9, 6, 3, 12, 15, 18, 21, 1, 4, 16, 13, 5, 7, 19, 17, 8, 10, 22, 20, 11, 2, 14, 23]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "step_3_riser"
+            }
+        }
+    }
+
+    def Scope "_materials"
+    {
+        def Material "stage_wood" (
+            prepend apiSchemas = ["ColorSpaceAPI"]
+        )
+        {
+            uniform token colorSpace:name = "lin_rec709_scene"
+            token outputs:surface.connect = </stage_steps/_materials/stage_wood/Principled_BSDF.outputs:surface>
+            custom string userProperties:blender:data_name = "stage_wood"
+
+            def Shader "Principled_BSDF"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0.03
+                color3f inputs:diffuseColor.connect = </stage_steps/_materials/stage_wood/Image_Texture.outputs:rgb>
+                float inputs:ior = 1.5
+                float inputs:metallic = 0
+                normal3f inputs:normal.connect = </stage_steps/_materials/stage_wood/Image_Texture_002.outputs:rgb>
+                float inputs:opacity = 1
+                float inputs:roughness.connect = </stage_steps/_materials/stage_wood/Image_Texture_001.outputs:r>
+                float inputs:specular = 0.5
+                token outputs:surface
+            }
+
+            def Shader "Image_Texture" (
+                prepend apiSchemas = ["ColorSpaceAPI"]
+            )
+            {
+                uniform token colorSpace:name = "srgb_rec709_display"
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @textures/floor_boards_albedo.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </stage_steps/_materials/stage_wood/uvmap.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "uvmap"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Image_Texture_001" (
+                prepend apiSchemas = ["ColorSpaceAPI"]
+            )
+            {
+                uniform token colorSpace:name = "data"
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @textures/floor_boards_roughness.png@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </stage_steps/_materials/stage_wood/uvmap.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "Image_Texture_002" (
+                prepend apiSchemas = ["ColorSpaceAPI"]
+            )
+            {
+                uniform token colorSpace:name = "data"
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, -1)
+                asset inputs:file = @textures/floor_boards_normal.png@
+                float4 inputs:scale = (2, 2, 2, 2)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </stage_steps/_materials/stage_wood/uvmap.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "stage_riser" (
+            prepend apiSchemas = ["ColorSpaceAPI"]
+        )
+        {
+            uniform token colorSpace:name = "lin_rec709_scene"
+            token outputs:surface.connect = </stage_steps/_materials/stage_riser/Principled_BSDF.outputs:surface>
+            custom string userProperties:blender:data_name = "stage_riser"
+
+            def Shader "Principled_BSDF"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0.03
+                color3f inputs:diffuseColor.connect = </stage_steps/_materials/stage_riser/Image_Texture.outputs:rgb>
+                float inputs:ior = 1.5
+                float inputs:metallic = 0
+                normal3f inputs:normal.connect = </stage_steps/_materials/stage_riser/Image_Texture_002.outputs:rgb>
+                float inputs:opacity = 1
+                float inputs:roughness.connect = </stage_steps/_materials/stage_riser/Image_Texture_001.outputs:r>
+                float inputs:specular = 0.5
+                token outputs:surface
+            }
+
+            def Shader "Image_Texture" (
+                prepend apiSchemas = ["ColorSpaceAPI"]
+            )
+            {
+                uniform token colorSpace:name = "srgb_rec709_display"
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @textures/wood_veneer_albedo.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </stage_steps/_materials/stage_riser/uvmap.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "uvmap"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Image_Texture_001" (
+                prepend apiSchemas = ["ColorSpaceAPI"]
+            )
+            {
+                uniform token colorSpace:name = "data"
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @textures/wood_veneer_roughness.png@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </stage_steps/_materials/stage_riser/uvmap.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "Image_Texture_002" (
+                prepend apiSchemas = ["ColorSpaceAPI"]
+            )
+            {
+                uniform token colorSpace:name = "data"
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, -1)
+                asset inputs:file = @textures/wood_veneer_normal.png@
+                float4 inputs:scale = (2, 2, 2, 2)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </stage_steps/_materials/stage_riser/uvmap.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+    }
+}
+

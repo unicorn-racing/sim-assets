@@ -1,0 +1,85 @@
+#usda 1.0
+(
+    defaultPrim = "screen_case_6p72"
+    doc = "Blender v5.2.4 LTS"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "screen_case_6p72" (
+    prepend apiSchemas = ["ColorSpaceAPI"]
+    customData = {
+        dictionary Blender = {
+            bool generated = 1
+        }
+        dictionary racing_isaac_sim = {
+            string asset = "screen_case_6p72"
+            string dims_from = "length: lidar panel; section 0.25 m estimate"
+            string licence = "own work"
+            string size_m = "[6.72, 0.25, 0.25]"
+            string source = "bpy, blender/hall_v2_assets.py"
+        }
+    }
+)
+{
+    uniform token colorSpace:name = "lin_rec709_scene"
+
+    def Xform "screen_case_6p72"
+    {
+        custom string userProperties:blender:object_name = "screen_case_6p72"
+
+        def Xform "case"
+        {
+            custom string userProperties:blender:object_name = "case"
+
+            def Mesh "case" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-3.36, -0.12, 0), (3.36, 0.13, 0.25)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </screen_case_6p72/_materials/case_white>
+                normal3f[] normals = [(0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, -0.99999994, 0), (0, -0.99999994, 0), (0, -0.99999994, 0), (0, -0.99999994, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (0, 0.99999994, 0), (0, 0.99999994, 0), (0, 0.99999994, 0), (0, 0.99999994, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-3.36, -0.12, 0), (3.36, -0.12, 0), (3.36, 0.13, 0), (-3.36, 0.13, 0), (-3.36, -0.12, 0.25), (3.36, -0.12, 0.25), (3.36, 0.13, 0.25), (-3.36, 0.13, 0.25)]
+                texCoord2f[] primvars:st = [(-3.36, -0.12), (-3.36, 0), (-0.12, 0), (3.36, -0.12), (3.36, 0), (-0.12, 0), (3.36, 0.13), (0.13, 0), (3.36, 0), (-3.36, 0.13), (-3.36, 0), (0.13, 0), (-3.36, -0.12), (-3.36, 0.25), (-0.12, 0.25), (3.36, -0.12), (3.36, 0.25), (-0.12, 0.25), (3.36, 0.13), (0.13, 0.25), (3.36, 0.25), (-3.36, 0.13), (-3.36, 0.25), (0.13, 0.25)] (
+                    interpolation = "faceVarying"
+                )
+                int[] primvars:st:indices = [0, 9, 6, 3, 12, 15, 18, 21, 1, 4, 16, 13, 5, 7, 19, 17, 8, 10, 22, 20, 11, 2, 14, 23]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "case"
+            }
+        }
+    }
+
+    def Scope "_materials"
+    {
+        def Material "case_white" (
+            prepend apiSchemas = ["ColorSpaceAPI"]
+        )
+        {
+            uniform token colorSpace:name = "lin_rec709_scene"
+            token outputs:surface.connect = </screen_case_6p72/_materials/case_white/Principled_BSDF.outputs:surface>
+            custom string userProperties:blender:data_name = "case_white"
+
+            def Shader "Principled_BSDF"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0.03
+                color3f inputs:diffuseColor = (0.7874123, 0.7874123, 0.76776874)
+                float inputs:ior = 1.5
+                float inputs:metallic = 0
+                float inputs:opacity = 1
+                float inputs:roughness = 0.5
+                float inputs:specular = 0.5
+                token outputs:surface
+            }
+        }
+    }
+}
+
