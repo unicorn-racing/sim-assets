@@ -19,6 +19,9 @@
 | `car/devices/mid360/patterns/mid360-real-centr.csv` | Mid-360 스캔 패턴 80만 광선 | 공개 데이터 (Livox, MIT) | Livox-SDK/livox_laser_simulation `scan_mode/mid360.csv`(sha256 aa1fc08b…)의 방위각 − 180°. `tools/make_mid360_pattern.py`가 바이트까지 같은 파일을 만든다. 같은 파일이 github.com/fratopa/Mid360_simulation_plugin에 라이선스 없이 있고, 원래 저장소의 첫 커밋(50e2d80)이 그쪽에서 가져왔다 |
 | `car/devices/mid360/patterns/LICENSE.livox` | 위 데이터의 MIT 라이선스 전문 | 공개 | github.com/Livox-SDK/livox_laser_simulation `LICENSE` |
 
+| `car/chassis/carbon/carbon.usda`, `carbon_visuals.usda`, `textures/` | 카본 플레이트 차(2026-11-25): 관절 차 11 몸체, 메시, 절차 텍스처 | 우리가 만듦 + 우리 사진 | `tools/carbon/`의 스크립트로 만듦. 모양과 크기는 사용자가 찍은 부품 사진(무게, 자)에서 뽑음(사진은 저장소에 넣지 않음). 텍스처는 절차 생성(카본 능직, 가공 면, 모터 줄무늬). 제조사 CAD를 쓰지 않음(Traxxas Slash 4x4 부품의 모양은 우리 사진에서 잰 윗면 외곽). USD customData `licence = own work` |
+| `tools/carbon/parts/*.png`, `plate_outline.json`, `plate_features.json`, `parts/*.json` | 부품 사진의 조각과 외곽 | 우리 사진 | 사용자 사진(2026-11-25)을 자른 것. 사람·얼굴·위치 정보 없음 |
+
 차에 Hokuyo 2D 라이다 메시는 없다(레이 캐스트 센서만). Orin, 배터리, VESC 메시도 이 묶음에 없다.
 
 ## hall_v2/ (홀 트윈 v2)

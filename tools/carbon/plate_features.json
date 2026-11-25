@@ -1,0 +1,177 @@
+{
+ "_about": "Milled pockets (recessed by pocket_depth_mm), slots and screw holes of the chassis plate, car frame mm (x forward, y left; plate photo img01, 4.186 px/mm). pockets/slots: [x0, x1, y0, y1] rounded rectangles; pockets that reach the plate edge are cut open there. Pockets 1-4 and 6 from sim2real scripts/car/plate_features.py (light, matte regions), 5 and the slots read off the photo resampled into the car frame with a 10 mm grid (figs/plate_features_carframe.png) (the glare in the lower right of img01 hides them from the threshold). holes: [x, y, r] from plate_features.py (dark round blobs). pocket_depth_mm is assumed (1.0 mm of a 3.2 mm plate).",
+ "pocket_depth_mm": 1.0,
+ "corner_radius_mm": 2.5,
+ "pockets": {
+  "rear_tab": [
+   -170.9,
+   -148.6,
+   -12.0,
+   12.1
+  ],
+  "big_right": [
+   -116.6,
+   -38.3,
+   -75.0,
+   -8.5
+  ],
+  "left_upper": [
+   -61.0,
+   -40.4,
+   -0.8,
+   75.0
+  ],
+  "left_lower": [
+   -7.4,
+   10.5,
+   -12.8,
+   75.0
+  ],
+  "right_front": [
+   22.4,
+   65.4,
+   -55.8,
+   -18.7
+  ],
+  "front_small": [
+   73.3,
+   97.2,
+   -37.4,
+   -6.8
+  ],
+  "front_tab": [
+   108.6,
+   130.0,
+   -24.0,
+   20.2
+  ]
+ },
+ "slots": {
+  "rear_inner": [
+   -100.5,
+   -71.0,
+   20.5,
+   24.5
+  ],
+  "rear_outer": [
+   -100.5,
+   -71.0,
+   48.0,
+   52.0
+  ],
+  "front_inner": [
+   31.0,
+   69.0,
+   20.5,
+   24.5
+  ],
+  "front_outer": [
+   31.0,
+   69.0,
+   47.5,
+   51.5
+  ]
+ },
+ "holes": [
+  [
+   114.66,
+   13.09,
+   1.5
+  ],
+  [
+   114.38,
+   -16.44,
+   1.5
+  ],
+  [
+   67.43,
+   -10.3,
+   1.5
+  ],
+  [
+   67.01,
+   -59.99,
+   1.5
+  ],
+  [
+   61.31,
+   -10.29,
+   1.5
+  ],
+  [
+   60.98,
+   -59.98,
+   1.5
+  ],
+  [
+   16.67,
+   63.45,
+   1.5
+  ],
+  [
+   15.95,
+   7.91,
+   1.5
+  ],
+  [
+   15.95,
+   -36.17,
+   1.5
+  ],
+  [
+   -7.34,
+   -15.15,
+   1.5
+  ],
+  [
+   -7.46,
+   -61.49,
+   1.5
+  ],
+  [
+   -10.45,
+   63.69,
+   1.5
+  ],
+  [
+   -10.91,
+   8.08,
+   1.5
+  ],
+  [
+   -30.39,
+   -35.93,
+   1.5
+  ],
+  [
+   -36.7,
+   64.02,
+   1.5
+  ],
+  [
+   -37.32,
+   8.15,
+   1.5
+  ],
+  [
+   -64.07,
+   64.31,
+   1.5
+  ],
+  [
+   -64.36,
+   8.55,
+   1.5
+  ],
+  [
+   -118.3,
+   35.74,
+   1.5
+  ],
+  [
+   -146.97,
+   -1.05,
+   1.5
+  ]
+ ]
+}
