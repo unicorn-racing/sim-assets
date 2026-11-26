@@ -2,7 +2,7 @@
 avatar for unicorn_sim.worlds.people.
 
     $BL -b --factory-startup -P tools/people/rig_scan_avatar.py -- <person.glb> <out_dir> --name <name> --height 1.92 \
-        [--faces 60000] [--arm-hang-deg 8]
+        [--faces 60000] [--arm-hang-deg 8] [--lower-deg 75] [--shoulder-out 1.1] [--shoulder-down 0.05] [--no-heat]
 
 1. Import, join, apply transforms. Up = +z (glTF import). The arm span is the widest horizontal extent: that axis is
    left-right; the front is found from the feet (the lowest slice reaches further forward than the ankles). Turned so
@@ -12,7 +12,10 @@ avatar for unicorn_sim.worlds.people.
    hand (0.108 H); shoulders where the torso's half-width is at the arm line; elbows half-way; neck, head from the height
    (0.845 H, 0.905 H) at the head's centre; pelvis just above the crotch; spine, chest between. Same joint names as
    build_avatar.py, so unicorn_sim.worlds.people drives it as it is.
-3. Weights: each vertex to the bones of its two nearest segments (soft); arms in the T pose are apart from the torso.
+3. Weights: Blender's bone heat (automatic weights) solved on a voxel remesh of the body (generated meshes are not
+   closed: bone heat fails on them) and copied over; vertices still without a weight get two-nearest-segment weights. Then the
+   arms are lowered (--lower-deg, 75) with the forearms twisted so the palms face the body (50 deg at the elbow, 40 at
+   the wrist) and that pose is baked as the rest pose: the walk turns the arms much less.
 4. Export UsdSkel + rest-pose SkelAnimation; textures written as plain PNGs (Blender's PNG chunks broke Isaac RTX);
    customLayerData: joints, capsules, arm_down_deg (T pose -> arms hang at --arm-hang-deg).
 """
@@ -138,7 +141,9 @@ for sd, sg in (("l", 1), ("r", -1)):
     tip = arm[np.argmax(sg * arm[:, 1])]
     torso = V[(np.abs(V[:, 2] - (arm_z - 0.12)) < 0.01)]
     tor_half = np.percentile(np.abs(torso[:, 1]), 90) if len(torso) else 0.2
-    sh = np.array([0.0, sg * tor_half * 0.85, arm_z])
+    # shoulder pivot at the outer edge of the torso, a little below the top of the arm (the joint centre, not the
+    # collar): a pivot further in made the shoulders bulge when the arms came down
+    sh = np.array([0.0, sg * tor_half * opt("--shoulder-out", 1.1), arm_z - opt("--shoulder-down", 0.05)])
     wr = np.array([tip[0], tip[1] - sg * 0.108 * H, arm_z])
     P[f"{sd}_shoulder"] = sh; P[f"{sd}_wrist"] = wr; P[f"{sd}_elbow"] = 0.5 * (sh + wr) + np.array([-0.01, 0, 0])
     P[f"{sd}_hand"] = np.array([tip[0], tip[1], arm_z])
@@ -182,14 +187,76 @@ def seg_d(p, a, b):
 
 D = np.stack([seg_d(V, P[a], P[b]) for a, b in SEGS], 1)
 order = np.argsort(D, 1)
-groups = {k: body.vertex_groups.new(name=k) for k in BONES}
-for i in range(len(V)):
+# weights: Blender's bone heat (smooth over the surface: better shoulders than nearest-segment weights); vertices it
+# leaves without a weight (generated meshes are not always watertight) get the two-nearest-segment weights
+md = None
+if "--no-heat" not in argv:
+    # bone heat needs a closed surface: solve it on a voxel remesh of the body, then copy the weights over
+    proxy = bpy.data.objects.new("heat_proxy", body.data.copy()); bpy.context.collection.objects.link(proxy)
+    rm = proxy.modifiers.new("remesh", "REMESH"); rm.mode = "VOXEL"; rm.voxel_size = opt("--heat-voxel", 0.012)
+    with bpy.context.temp_override(active_object=proxy, object=proxy):
+        bpy.ops.object.modifier_apply(modifier="remesh")
+    print(f"[rig] heat proxy {len(proxy.data.vertices)} vertices")
+    try:
+        with bpy.context.temp_override(active_object=arm, object=arm, selected_objects=[proxy, arm],
+                                       selected_editable_objects=[proxy, arm]):
+            bpy.ops.object.parent_set(type="ARMATURE_AUTO")
+        dt = body.modifiers.new("wt", "DATA_TRANSFER"); dt.object = proxy
+        dt.use_vert_data = True; dt.data_types_verts = {"VGROUP_WEIGHTS"}; dt.vert_mapping = "POLYINTERP_NEAREST"
+        dt.layers_vgroup_select_src = "ALL"; dt.layers_vgroup_select_dst = "NAME"
+        with bpy.context.temp_override(active_object=body, object=body):
+            bpy.ops.object.datalayout_transfer(modifier="wt")
+            bpy.ops.object.modifier_apply(modifier="wt")
+        md = body.modifiers.new("Armature", "ARMATURE")
+    except Exception as e:  # noqa: BLE001
+        print("[rig] bone heat failed:", repr(e)[:160])
+    bpy.data.objects.remove(proxy)
+groups = {k: (body.vertex_groups.get(k) or body.vertex_groups.new(name=k)) for k in BONES}
+gidx = {g.index for g in groups.values()}
+unweighted = [v.index for v in me.vertices if not any(g.group in gidx and g.weight > 1e-4 for g in v.groups)]
+print(f"[rig] bone heat: {'on' if md else 'off'}, vertices without weight {len(unweighted)} of {len(V)}")
+for i in unweighted:
     s0, s1 = order[i, 0], order[i, 1]
     b0, b1 = SEGS[s0][0], SEGS[s1][0]
     w1 = math.exp(-(D[i, s1] - D[i, s0]) / 0.015); tot = 1 + w1
     groups[b0].add([i], 1 / tot, "ADD"); groups[b1].add([i], w1 / tot, "ADD")
 body.parent = arm
-md = body.modifiers.new("Armature", "ARMATURE"); md.object = arm
+if md is None:
+    md = body.modifiers.new("Armature", "ARMATURE")
+md.object = arm
+
+# --- 3b) arms down to an A pose with the palms towards the body, baked as the new rest pose (the walk then turns
+# the arms by tens of degrees, not 80+: less shoulder distortion)
+LOWER = opt("--lower-deg", 75.0)
+if LOWER > 0:
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="POSE")
+    pb = arm.pose.bones
+
+    def rot_about(bone, axis, ang):
+        h = pb[bone].matrix.to_translation()
+        Rm = Matrix.Rotation(ang, 4, Vector(axis))
+        pb[bone].matrix = Matrix.Translation(h) @ Rm @ Matrix.Translation(-h) @ pb[bone].matrix
+        bpy.context.view_layer.update()
+    for sd, sg in (("l", 1), ("r", -1)):
+        rot_about(f"{sd}_shoulder", (1, 0, 0), -sg * math.radians(LOWER))
+        a_dir = (pb[f"{sd}_wrist"].head - pb[f"{sd}_elbow"].head).normalized()
+        rot_about(f"{sd}_elbow", a_dir, sg * math.radians(50))
+        a_dir = (pb[f"{sd}_hand"].head - pb[f"{sd}_wrist"].head).normalized() if f"{sd}_hand" in pb else a_dir
+        rot_about(f"{sd}_wrist", a_dir, sg * math.radians(40))
+    bpy.ops.object.mode_set(mode="OBJECT")
+    with bpy.context.temp_override(active_object=body, object=body):
+        bpy.ops.object.modifier_apply(modifier=md.name)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="POSE")
+    bpy.ops.pose.armature_apply(selected=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    md = body.modifiers.new("Armature", "ARMATURE"); md.object = arm
+    for k in BONES:                                           # new rest positions of the joints
+        P[k] = np.array(arm.data.bones[k].head_local[:])
+        if k in CHILD and CHILD[k] not in BONES:
+            P[CHILD[k]] = np.array(arm.data.bones[k].tail_local[:])
+    print(f"[rig] arms lowered {LOWER:.0f} deg, palms turned in; rest pose baked")
 body.name = f"{NAME}_body"
 # --- 4) textures as plain PNGs, export
 for img in bpy.data.images:
