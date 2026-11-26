@@ -63,11 +63,12 @@ Not fitted to the real car (the shock's spring rate is not known; shock 44 g, 82
 # ── colours (UsdPreviewSurface: diffuse, metallic, roughness) ────────────────────────────────────────────────────────
 MATERIALS = {
     # UsdPreviewSurface (diffuse, metallic, roughness). Machined aluminium is bead-blasted (matte silver), the blue parts are
-    # anodised aluminium (metal under a dyed oxide): both metallic 1. Textured ones: TEXTURED below.
+    # anodised aluminium (a dyed oxide over the metal). Metallic 0.5 / 0.7, not 1: in Isaac's hall (no environment map, dim
+    # lights) fully metallic parts rendered almost black (2026-11-26 replay_v5). Textured ones: TEXTURED below.
     "carbon": ((0.035, 0.035, 0.04), 0.0, 0.35),
     "carbon_edge": ((0.05, 0.05, 0.055), 0.0, 0.6),
-    "blue_anodized": ((0.05, 0.27, 0.85), 1.0, 0.33),
-    "aluminium": ((0.86, 0.87, 0.88), 1.0, 0.38),
+    "blue_anodized": ((0.05, 0.27, 0.85), 0.5, 0.33),
+    "aluminium": ((0.86, 0.87, 0.88), 0.7, 0.38),
     "black_plastic": ((0.022, 0.022, 0.024), 0.0, 0.55),
     "black_anodized": ((0.03, 0.03, 0.035), 1.0, 0.4),
     "steel": ((0.78, 0.78, 0.80), 1.0, 0.22),
