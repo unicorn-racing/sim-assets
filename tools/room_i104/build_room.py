@@ -1,11 +1,12 @@
 """Blender: room I104 shell (floor, walls with the doorway, pillars, ceiling slab, lights) + the object assets -> USD.
 
-    $BL -b --factory-startup -P tools/room_i104/build_room.py -- <out_dir> [--objects objects.json] [--no-ducts] [--tube-intensity 3000]
+    $BL -b --factory-startup -P tools/room_i104/build_room.py -- <out_dir> [--objects objects.json] [--ducts] [--tube-intensity 3000]
 
 Reads room_spec.json (walls, pillars, openings from the lidar map; sim2real scripts/room/) and, with --objects, the object
 list (each object's own USD, made by build_objects.py into <out_dir>/objects/, referenced in place: its visual subtree under
 /root/visual/objects/<name>, its collision subtree under /root/collision/objects/<name>, translate centre + rotateZ yaw;
-the floor ducts' asset likewise at the origin unless --no-ducts). Layout of the USD as the hall worlds
+with --ducts also the floor ducts as mapped on 2026-11-26 at the origin; by default the floor is clear, tracks are laid
+with --track as wanted). Layout of the USD as the hall worlds
 (unicorn_sim/worlds/hall): /root/visual (everything the cameras and the ray-cast lidars see, objects included),
 /root/collision (static triangle meshes, purpose guide: floor_col, wall_*_col, pillar_*_col, the objects' own),
 /root/lights. metersPerUnit 1, Z up, UsdPreviewSurface (skill blender-usd-isaac). Writes <out>/room_i104_flat.usda.
@@ -25,13 +26,14 @@ argv = sys.argv[sys.argv.index("--") + 1:]
 OUT = os.path.abspath(argv[0])
 OBJ = argv[argv.index("--objects") + 1] if "--objects" in argv else None
 LIGHT_W = 60.0    # Blender watts of a tube (its own renders); the USD gets TUBE_INTENSITY
-DUCTS = "--no-ducts" not in argv
+DUCTS = "--ducts" in argv   # the 11-26 duct arrangement; off by default: the user lays tracks as wanted (2026-11-26)
 # RTX: RectLight intensity of each tube (normalize on). Blender's export gives 60 W -> 19.1, far too dim in Isaac (the
 # room then lives on the RacingSim dome light); 3000 looks like the frames (bright tubes, lit floor), 2026-11-26.
 TUBE_INTENSITY = float(argv[argv.index("--tube-intensity") + 1]) if "--tube-intensity" in argv else 3000.0
 SPEC = json.load(open(os.path.join(HERE, "room_spec.json")))
 os.makedirs(os.path.join(OUT, "textures"), exist_ok=True)
-for f in [f for f in os.listdir(os.path.join(HERE, "textures")) if f.startswith(("floor_", "wall_"))]:   # the objects' own: build_objects.py
+_floor = "floor_epoxy_" if "--procedural-floor" in argv else "floor_photo_"
+for f in [f for f in os.listdir(os.path.join(HERE, "textures")) if f.startswith((_floor, "wall_"))]:   # the objects' own: build_objects.py
     shutil.copyfile(os.path.join(HERE, "textures", f), os.path.join(OUT, "textures", f))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -62,7 +64,10 @@ def mat_tex(name, albedo, rough=None, rough_const=0.5):
     return m
 
 
-M = {"floor": mat_tex("floor_epoxy", "floor_epoxy_albedo.png", "floor_epoxy_rough.png"),
+# floor: tile from the bag's camera frames (sim2real scripts/room/floor_texture.py, floor_photo.json), 4 m; the procedural
+# floor_epoxy_* stays for --procedural-floor
+FLOOR = ("floor_epoxy_albedo.png", "floor_epoxy_rough.png") if "--procedural-floor" in argv else ("floor_photo_albedo.png", "floor_photo_rough.png")
+M = {"floor": mat_tex("floor_epoxy", *FLOOR),
      "wall": mat_tex("wall_paint", "wall_paint_albedo.png", rough_const=0.85),
      "ceiling": mat_const("ceiling_dark", (0.33, 0.33, 0.34), 0.9),   # services, trays, pipes: mid grey overall
      "skirting": mat_const("skirting", (0.25, 0.25, 0.26), 0.6),

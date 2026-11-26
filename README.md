@@ -14,10 +14,10 @@
 | `hall_v2/assets/<물체>/` | 문, 화이트보드, 둥근 탁자, 소화기, 조명, 스크린 케이스, 무대 계단 USD + 텍스처 + 레이 캐스트용 삼각형(`*_tris.npz`) | |
 | `hall_v2/hall_v2_flat_raycast.npz` | 홀 메시의 삼각형과 부품 이름 (트랙 배치를 검사할 때 CPU로 씀) | 0.2 MB |
 | `hall_v2/hall_v2_layout.json` | 홀의 치수와 물체 배치 (트랙 배치 도구가 방 좌표계를 읽음) | 0.4 MB |
-| `room_i104/room_i104_flat.usda` | 연구실 I104호 트윈 (12.6 × 29.1 m, L자, 천장 4.54 m). 벽·바닥·기둥은 라이다 지도에서, 가구와 바닥의 알루미늄 덕트는 물체마다 따로 만든 USD(`room_i104/objects/<이름>/`)를 참조. 방 좌표계: 바닥 z = 0, 벽이 x, y축을 따름 | 6.6 MB (전부) |
+| `room_i104/room_i104_flat.usda` | 연구실 I104호 트윈 (12.6 × 29.1 m, L자, 천장 4.54 m). 벽·바닥·기둥은 라이다 지도에서, 바닥 텍스처는 bag 프레임 사진에서, 가구는 물체마다 따로 만든 USD(`room_i104/objects/<이름>/`)를 참조. 바닥은 비어 있다(트랙은 `--track`으로). 방 좌표계: 바닥 z = 0, 벽이 x, y축을 따름 | 6.6 MB (전부) |
 | `room_i104/room_i104_spec.json`, `room_i104_objects.json` | 방의 벽·기둥·문 치수, 물체 목록(종류, 중심, 크기, 덕트 중심선) | |
 
-모두 합쳐 약 72 MB(에셋 파일 131개; room_i104를 더하기 전 0.1.1-beta는 61 MB, 84개, 릴리스 묶음 `tar.zst` 15.5 MB). git LFS 없이 일반 git으로 둔다.
+모두 합쳐 약 70 MB(에셋 파일 130개; room_i104를 더하기 전 0.1.1-beta는 61 MB, 84개, 릴리스 묶음 `tar.zst` 15.5 MB). git LFS 없이 일반 git으로 둔다.
 
 차의 설정(치수, 구동기, 센서 장착)은 `sim`의 `unicorn_sim/vehicles/`에 있고, USD는 `unicorn_sim.paths.car_usd()`로 이 묶음에서 찾는다.
 덕트 트랙은 코드가 메시를 만들고(`sim`의 `unicorn_sim/worlds/duct/`), 덕트 천 무늬 두 장도 코드와 함께 있다.

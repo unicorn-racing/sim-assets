@@ -18,6 +18,10 @@ $PY scripts/room/room_objects.py --shell $R/shell --spec <sim-assets>/tools/room
 # 4. 물체 목록(rooms/i104_objects.json: 대강의 상자 + 종류)을 지도에 맞춤 -> objects.json
 $PY scripts/room/room_objects_fit.py --shell $R/shell --spec <sim-assets>/tools/room_i104/room_spec.json \
     --list scripts/room/rooms/i104_objects.json --ducts $R/objects/objects_raw.json --out $R/objects
+# 5. 바닥 사진 텍스처: 프레임 5초마다 전체 해상도, 바닥만 보이는 조각 -> 조명 빼고 이어 붙인 4 m 타일
+$PY scripts/room/bag_frames.py <bag> --out $W/frames_5s_full --every-s 5 --max 60 --scale 1.0
+$PY scripts/room/floor_texture.py --frames $W/frames_5s_full --crops scripts/room/rooms/i104_floor_crops.json --out $W/floor_tex
+#    -> floor_photo_albedo.png, floor_photo_rough.png를 tools/room_i104/textures/에, floor_texture.json을 floor_photo.json으로
 ```
 
 `sim-assets` 저장소 뿌리에서(`BL` = Blender 5.2.4):
@@ -37,8 +41,12 @@ Isaac에서(`sim` 저장소): `scripts/check_world.py --usd <assets>/room_i104/r
 
 ## USD 구조
 
+- 바닥 덕트(2026-11-26 지도의 배치)는 기본으로 넣지 않는다: 트랙은 사용자가 원하는 대로 깐다(`--track`). 그 배치가
+  필요하면 `build_objects.py ... --ducts`, `build_room.py ... --ducts`.
+- 바닥: 사진 타일(위 5번). 절차적 무늬는 `build_room.py --procedural-floor`. 책상 구역의 다른 바닥(무늬 있는 회색 타일,
+  프레임 f_040, f_135–f_165)은 아직 구분하지 않았다(경계를 정할 자료가 없음; 아이폰 영상으로).
 - `/root/visual`: 바닥, 벽(문 자리 비움, 걸레받이), 기둥 14개(벽 기둥 10, 홀로 선 기둥 2, 안쪽 모서리 기둥 2), 천장 판,
-  `objects/<이름>`(물체 USD의 `/<이름>/visual`을 참조, translate + rotateZ), `objects/ducts`(방 좌표 그대로).
+  `objects/<이름>`(물체 USD의 `/<이름>/visual`을 참조, translate + rotateZ), `--ducts`이면 `objects/ducts`(방 좌표 그대로).
 - `/root/collision`: 정적 삼각형 메시(purpose guide, CollisionAPI, approximation none): `floor_col`, 벽, 기둥, 물체의
   `/<이름>/collision`(책상은 상판·다리·가림판, 선반은 기둥과 맨 아래 판, 상자는 더미 모양 그대로). 바닥 덕트는
   캡슐 사슬(0.3 m마다, sim의 덕트 트랙과 같은 방식; 삼각형 관이면 차가 튕겨 올라탔다).

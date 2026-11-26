@@ -38,15 +38,15 @@
 ## room_i104/ (연구실 I104호 트윈, 2026-11-26)
 
 내려받은 것은 없다. 모양은 2026-11-26 I104호를 걸으며 만든 MID-360 지도(데이터셋의 bag에서 만든 pcd, 20 mm)에서,
-물체의 종류는 같은 bag의 카메라 프레임을 눈으로 보고 정했다. 텍스처는 모두 스크립트가 만든 무늬다(사진 조각 없음: 사람이 찍힌
-프레임이라 쓰지 않았다). 실차 원본 데이터, 경로, 사람 이름은 넣지 않았다.
+물체의 종류는 같은 bag의 카메라 프레임을 눈으로 보고 정했다. 바닥 텍스처는 bag 프레임의 바닥 조각(사람 없는 부분만)에서, 나머지 텍스처는 스크립트가 만든 무늬다. 실차 원본 데이터, 경로, 사람 이름은 넣지 않았다.
 
 | 파일 | 분류 | 근거 |
 |---|---|---|
 | `room_i104/room_i104_flat.usda` | 우리가 만듦 | Blender 5.2.4에서 `tools/room_i104/build_room.py`(바닥, 벽, 기둥, 문, 천장 판, 형광등). 치수는 `room_i104_spec.json`. USD customLayerData `licence = "own work (MIT, ...)"` |
 | `room_i104/objects/*/*.usda` | 우리가 만듦 | `tools/room_i104/build_objects.py`: 종류별 단순 모델(책상 줄, 캐비닛, 선반, 상자 더미, 덕트 롤, 바닥 덕트), 크기·위치는 지도에 맞춘 값(`room_i104_objects.json`) |
 | `room_i104/room_i104_spec.json`, `room_i104/room_i104_objects.json` | 우리가 만듦 | `sim2real`의 `scripts/room/room_frame.py`, `room_shell.py`, `room_objects.py`, `room_objects_fit.py`, 손으로 쓴 목록 `scripts/room/rooms/i104_walls.json`, `i104_objects.json` |
-| `room_i104/textures/*.png`, `room_i104/objects/textures/*.png`, `tools/room_i104/textures/*.png` | 우리가 만듦 (절차적) | `tools/room_i104/make_textures.py`(numpy 잡음, 줄무늬). 색은 프레임을 보고 어림한 값(회색 카드 없음) |
+| `room_i104/textures/floor_photo_*.png`, `tools/room_i104/textures/floor_photo_*.png` | 우리 영상 | 같은 bag의 카메라 프레임에서 바닥만 보이는 조각 5개(`tools/room_i104/floor_photo.json`)를 조명을 빼고 이어 붙인 4 m 타일. `sim2real`의 `scripts/room/floor_texture.py`, `scripts/room/rooms/i104_floor_crops.json`. 사람·글자 없음 |
+| 그 밖의 `room_i104/textures/*.png`, `room_i104/objects/textures/*.png`, `tools/room_i104/textures/*.png` | 우리가 만듦 (절차적) | `tools/room_i104/make_textures.py`(numpy 잡음, 줄무늬). 색은 프레임을 보고 어림한 값(회색 카드 없음) |
 
 ## 그 밖
 

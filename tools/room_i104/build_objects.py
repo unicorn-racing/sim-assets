@@ -1,8 +1,9 @@
 """Blender: the objects of room I104 (objects.json of sim2real scripts/room/room_objects_fit.py) -> one USD per object.
 
-    $BL -b --factory-startup -P tools/room_i104/build_objects.py -- <objects.json> <out_dir> [--only name,name]
+    $BL -b --factory-startup -P tools/room_i104/build_objects.py -- <objects.json> <out_dir> [--only name,name] [--ducts]
 
-Writes <out>/objects/<name>/<name>.usda (and <out>/objects/ducts/ducts.usda for the ducts lying on the floor) with
+Writes <out>/objects/<name>/<name>.usda (and, with --ducts, <out>/objects/ducts/ducts.usda: the ducts lying on the floor
+on 2026-11-26; not in the default room, the user lays tracks as wanted) with
 textures in <out>/objects/textures/. Each asset: default prim /<name> with
   /<name>/visual     meshes per material (UsdPreviewSurface; materials under visual/_materials so the subtree stands alone)
   /<name>/collision  one static triangle mesh (purpose guide, CollisionAPI, approximation none), no material
@@ -438,7 +439,7 @@ for o in D["objects"]:
     else:
         print("[build_objects] unknown kind", k, o["name"]); continue
     to_blender(acc, o["name"]); done.append(export(o["name"]))
-if D.get("ducts") and (not ONLY or "ducts" in ONLY):
+if D.get("ducts") and ("--ducts" in argv or (ONLY and "ducts" in ONLY)):   # only when asked (build_room.py --ducts)
     acc = Acc()
     for d in D["ducts"]:
         for ln in d["polylines"]:
