@@ -106,6 +106,10 @@ def centroid(gname):
 
 
 LM3 = {"l_eye": centroid("joint-l-eye"), "r_eye": centroid("joint-r-eye"), "mouth": centroid("lips")}
+EYE_R = {}
+for _sd in ("l", "r"):
+    _ev = V[group_members(f"helper-{_sd}-eye", 0.01)]
+    EYE_R[_sd] = (float(np.linalg.norm(_ev - _ev.mean(0), axis=1).mean()), _ev.mean(0) - LM3[f"{_sd}_eye"])
 _lips_flag = np.zeros(len(V), bool); _lips_flag[group_members("lips", 0.01)] = True
 _ears = np.array(group_members("ears", 0.01))
 if len(_ears) and SPEC.get("hair", {}).get("cover_ears", True):
@@ -202,21 +206,34 @@ def silhouette(Rc, ctr, zlev):
 FRONT = next((p for p in SPEC.get("photos", []) if p.get("view", "front") == "front"), None)
 if FRONT:
     RIGID = [k for k in ("l_eye", "r_eye", "nose", "mouth_l", "mouth_r") if k in FRONT["landmarks_px"]]
-    for it in range(3):
+    for it in range(4):
         err, pitch, yaw, Rc, M, ctr = fit_camera(FRONT, RIGID)
         if "face_l_mouth" in FRONT["landmarks_px"]:
             LM3["face_l_mouth"], LM3["face_r_mouth"] = silhouette(Rc, ctr, LM3["mouth"][2])
         keys = [k for k in FRONT["landmarks_px"] if k in LM3]
         A2 = M[:2].T                                         # [px py] = A2 @ [y' z'] + b
         src, dst = [], []
+        targets = {k: np.array(FRONT["landmarks_px"][k], float) for k in keys}
+        # face outline: per photo row, the head vertices projecting onto that row, the left- and right-most of them
+        qh = (V[head_v] - ctr) @ Rc.T
+        pxh = qh[:, 1:] @ A2.T + M[2]
+        q_eye = np.mean([((LM3[k] - ctr) @ Rc.T)[0] for k in ("l_eye", "r_eye")])
+        facing = (qh[:, 0] > q_eye - 0.06) & (dom[head_v] == "head")
+        for j, (Y, xl, xr) in enumerate(FRONT.get("outline_px", [])):
+            row = np.flatnonzero(facing & (np.abs(pxh[:, 1] - Y) < 8))
+            if len(row) < 2:
+                continue
+            for nm, i_, tx in ((f"out{j}_l", row[np.argmin(pxh[row, 0])], xl), (f"out{j}_r", row[np.argmax(pxh[row, 0])], xr)):
+                LM3[nm] = V[head_v[i_]].copy(); keys.append(nm); targets[nm] = np.array([tx, Y], float)
         for k in keys:
             q = (LM3[k] - ctr) @ Rc.T
             px = A2 @ q[1:] + M[2]
-            d_cam = np.linalg.solve(A2, np.array(FRONT["landmarks_px"][k], float) - px)
+            d_cam = np.linalg.solve(A2, targets[k] - px)
             src.append(LM3[k]); dst.append(Rc.T @ np.array([0.0, d_cam[0], d_cam[1]]))
         print(f"[mpfb] warp {it}: pitch {math.degrees(pitch):.0f} yaw {math.degrees(yaw):.0f}, landmark offsets mm",
               {k: round(float(np.linalg.norm(d)) * 1000, 1) for k, d in zip(keys, dst)})
-        if it == 2:
+        if it == 3:
+            CAM = (Rc, M, ctr)
             break
         # anchors with no displacement: around the back of the head and the neck
         anc = [np.array([LM3["nose"][0] - 0.2, 0, LM3["l_eye"][2]]), np.array([LM3["nose"][0] - 0.1, 0.1, LM3["l_eye"][2] + 0.08]),
@@ -224,7 +241,7 @@ if FRONT:
                np.array([LM3["nose"][0] - 0.06, 0, LM3["l_eye"][2] + 0.11])]
         C = np.vstack([np.array(src), np.array(anc)])
         D = np.vstack([np.array(dst), np.zeros((len(anc), 3))])
-        sig = 0.03
+        sig = 0.032
         Phi = np.exp(-np.sum((C[:, None] - C[None]) ** 2, -1) / (2 * sig ** 2)) + 1e-6 * np.eye(len(C))
         Wr = np.linalg.solve(Phi, D)
         Pv = V[head_v]
@@ -237,6 +254,21 @@ if FRONT:
         me.vertices[i].co = Vector(V[i])
     me.update()
     N = np.array([v.normal[:] for v in me.vertices])
+
+# closed eyelids: the base mesh has deep eye sockets (the eyeballs were helpers); pull the socket's inner vertices out
+# onto the front of where the eyeball was, so the lids close over it (the front photo has closed eyes)
+for sd in ("l", "r"):
+    R_e, off = EYE_R[sd]
+    c = LM3[f"{sd}_eye"] + off
+    near = head_v[np.hypot(V[head_v, 1] - c[1], V[head_v, 2] - c[2]) < 1.3 * R_e]
+    for i in near:
+        dy, dz = V[i, 1] - c[1], V[i, 2] - c[2]
+        x_lid = c[0] + math.sqrt(max(R_e ** 2 - dy * dy - dz * dz, 0.0)) + 0.0012
+        if V[i, 0] < x_lid and V[i, 0] > c[0] - 0.03:
+            V[i, 0] = x_lid
+            me.vertices[i].co = Vector(V[i])
+me.update()
+N = np.array([v.normal[:] for v in me.vertices])
 
 HS = SPEC.get("hair", {})
 eye_z = 0.5 * (LM3["l_eye"][2] + LM3["r_eye"][2])
@@ -279,7 +311,8 @@ neck_base = LM3["chin"][2] - 0.035
 region = np.full(len(V), "skin", dtype=object)
 region[(is_torso | is_leg) & (z >= hem)] = "jacket"
 region[is_arm] = "jacket"
-region[(dom == "neck_01") & (z < neck_base)] = "jacket"
+_nb = LM3["chin"][2] - SPEC.get("jacket", {}).get("neck_below_chin_m", 0.015)
+region[np.isin(dom, ["neck_01", "head"]) & (z < _nb) & (V[:, 0] < LM3["chin"][0] - 0.01)] = "jacket"   # fleece up to the jaw
 region[(is_torso & (z < hem)) | is_leg] = "pants"
 region[is_foot] = "shoes"
 region[is_hand] = "skin"
@@ -370,45 +403,23 @@ def load_photo(path):
     return arr
 
 
-for ph in SPEC.get("photos", []):
-    if ph.get("view", "front") != "front":
-        continue
-    P = load_photo(os.path.join(SPEC_DIR, ph["file"]) if not os.path.isabs(ph["file"]) else ph["file"])
+def bake(P, cam, polys, Vp, Np, uvl, TS_, acc_, wsum_, paint=None, w0=0.1):
+    """Project photo P through cam = (Rc, M, ctr) onto the texels of polys (Blender polygons of a mesh whose
+    positions / normals are Vp / Np and UV layer uvl); weight = how squarely the texel faces the camera."""
+    Rc_, M_, ctr_ = cam
     ph_h, ph_w = P.shape[:2]
-    keys = [k for k in ("l_eye", "r_eye", "nose", "mouth", "chin") if k in ph["landmarks_px"]]
-    B2 = np.array([ph["landmarks_px"][k] for k in keys], float)
-    L3 = np.array([LM3[k] for k in keys])
-    ctr = L3.mean(0)
-    best = None
-    for pitch in np.radians(np.arange(-40, 41, 1.0)):          # camera above the face: pitch > 0
-        for yaw in np.radians(np.arange(-30, 31, 1.0)):
-            Rz = np.array([[math.cos(yaw), -math.sin(yaw), 0], [math.sin(yaw), math.cos(yaw), 0], [0, 0, 1]])
-            Ry = np.array([[math.cos(pitch), 0, math.sin(pitch)], [0, 1, 0], [-math.sin(pitch), 0, math.cos(pitch)]])
-            Rc = Ry @ Rz                                        # model -> camera-aligned (view along -x)
-            Q = (L3 - ctr) @ Rc.T
-            A3 = np.c_[Q[:, 1], Q[:, 2], np.ones(len(Q))]
-            M_, *_ = np.linalg.lstsq(A3, B2, rcond=None)
-            err = float(np.sqrt(((A3 @ M_ - B2) ** 2).sum(1)).mean())
-            if best is None or err < best[0]:
-                best = (err, pitch, yaw, Rc, M_)
-    err, pitch, yaw, Rc, M = best
-    res = np.c_[((L3 - ctr) @ Rc.T)[:, 1:], np.ones(len(L3))] @ M - B2
-    print("[mpfb] front photo: pitch %.0f deg, yaw %.0f deg, residual px" % (math.degrees(pitch), math.degrees(yaw)),
-          np.round(np.sqrt((res ** 2).sum(1)), 1).tolist())
-    view = Rc.T @ np.array([1.0, 0.0, 0.0])                    # towards the camera, model frame
-    head_faces = [p for p in me.polygons if region[p.vertices[0]] == "skin" and V[p.vertices[0], 2] > 0.8 * H]
-    for p in head_faces:
-        li = list(p.loop_indices)
-        vi = list(p.vertices)
+    view = Rc_.T @ np.array([1.0, 0.0, 0.0])                   # towards the camera, model frame
+    for p in polys:
+        li = list(p.loop_indices); vi = list(p.vertices)
         for t in range(1, len(li) - 1):
             tri = (0, t, t + 1)
-            UV = np.array([uv.data[li[k]].uv[:] for k in tri]) * (TS - 1)
-            X = np.array([V2[vi[k]] for k in tri]); NN = np.array([N[vi[k]] for k in tri])
+            UV = np.array([uvl.data[li[k]].uv[:] for k in tri]) * (TS_ - 1)
+            X = np.array([Vp[vi[k]] for k in tri]); NN = np.array([Np[vi[k]] for k in tri])
             x0, y0 = np.floor(UV.min(0)).astype(int); x1, y1 = np.ceil(UV.max(0)).astype(int)
             gx, gy = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1))
             pts = np.c_[gx.ravel() + 0.5, gy.ravel() + 0.5]
             T = np.array([UV[1] - UV[0], UV[2] - UV[0]]).T
-            if abs(np.linalg.det(T)) < 1e-9:
+            if abs(np.linalg.det(T)) < 1e-12:
                 continue
             l12 = np.linalg.solve(T, (pts - UV[0]).T).T
             bc = np.c_[1 - l12.sum(1), l12]
@@ -417,15 +428,27 @@ for ph in SPEC.get("photos", []):
                 continue
             bc, gxs, gys = bc[ok], gx.ravel()[ok], gy.ravel()[ok]
             XP = bc @ X; NP = bc @ NN
-            hp = XP[:, 2] > np.array([hairline_xy(x_, y_) for x_, y_ in XP[:, :2]]) + 0.003
-            hairpaint[np.clip(TS - 1 - gy.ravel()[ok], 0, TS - 1)[hp], np.clip(gx.ravel()[ok], 0, TS - 1)[hp]] = True
-            w = np.clip((NP @ view - 0.25) / 0.45, 0, 1)
-            QP = (XP - ctr) @ Rc.T
-            pp = np.c_[QP[:, 1], QP[:, 2], np.ones(len(QP))] @ M
+            NP /= np.maximum(np.linalg.norm(NP, axis=1, keepdims=True), 1e-9)
+            rows = np.clip(TS_ - 1 - gys, 0, TS_ - 1); cols = np.clip(gxs, 0, TS_ - 1)
+            if paint is not None:
+                hp = XP[:, 2] > np.array([hairline_xy(x_, y_) for x_, y_ in XP[:, :2]]) + 0.003
+                paint[rows[hp], cols[hp]] = True
+            w = np.clip((NP @ view - w0) / 0.45, 0, 1)
+            QP = (XP - ctr_) @ Rc_.T
+            pp = np.c_[QP[:, 1], QP[:, 2], np.ones(len(QP))] @ M_
             u = np.clip(pp[:, 0].astype(int), 0, ph_w - 1); v = np.clip(pp[:, 1].astype(int), 0, ph_h - 1)
-            c = P[v, u]
-            rows = np.clip(TS - 1 - gys, 0, TS - 1); cols = np.clip(gxs, 0, TS - 1)
-            acc[rows, cols] += c * w[:, None]; wsum[rows, cols] += w
+            c_ = P[v, u]
+            fleece = (c_[:, 0] - c_[:, 2] < 0.08) & (c_.mean(1) > 0.5)   # near-neutral and bright: the fleece, not skin
+            w = w * ~fleece
+            acc_[rows, cols] += c_ * w[:, None]; wsum_[rows, cols] += w
+
+
+PHOTO = None
+if FRONT:
+    PHOTO = load_photo(FRONT.get("file_clean", FRONT["file"]))
+    zc = LM3["chin"][2] - 0.012
+    head_faces = [p for p in me.polygons if region[p.vertices[0]] == "skin" and min(V[i, 2] for i in p.vertices) > zc]
+    bake(PHOTO, CAM, head_faces, V2, N, uv, TS, acc, wsum, paint=hairpaint)
 has = wsum > 1e-6
 blend = np.clip(wsum, 0, 1)[..., None]
 photo = np.where(has[..., None], acc / np.maximum(wsum, 1e-6)[..., None], skin_lin)
@@ -453,7 +476,7 @@ for p in me.polygons:
     k = order.index(r)
     if r == "jacket" and c[0] > 0 and abs(c[1]) < 0.006 and c[2] > hem + 0.02 and c[2] < neck_base - 0.02:
         k = order.index("zipper")
-    if r in ("jacket", "skin") and c[0] > 0 and abs(c[1]) < 0.028 - 0.5 * max(0.0, neck_base - c[2]) \
+    if SPEC.get("jacket", {}).get("shirt_v", False) and r in ("jacket", "skin") and c[0] > 0 and abs(c[1]) < 0.028 - 0.5 * max(0.0, neck_base - c[2]) \
             and neck_base - 0.045 < c[2] < neck_base + 0.005 and dom[vs[0]] in ("neck_01", "spine_03"):
         k = order.index("shirt")                       # the T-shirt in the open collar
     p.material_index = k
@@ -472,7 +495,7 @@ for i in np.flatnonzero(hair_v):
     side = min(1.0, abs(V[i, 1]) / 0.07)
     puff = 1.0 + 0.45 * side * math.exp(-((V[i, 2] - (eye_z + 0.04)) / 0.05) ** 2)     # volume over the temples
     clump = 1.0 + 0.25 * math.sin(41 * th[i] + 3.0 * math.sin(60 * V[i, 2])) * math.sin(23 * V[i, 2] + 2 * th[i])
-    t = HS.get("thickness_m", 0.03) * (0.75 + 0.5 * up) * puff * clump
+    t = HS.get("thickness_m", 0.03) * (0.6 + 1.1 * up) * puff * clump      # volume on top, as in the photo
     w = min(1.0, max(0.0, (V[i, 2] - hl[i]) / EDGE)); w = 0.35 + 0.65 * w * w * (3 - 2 * w)
     vmap[i] = hb.verts.new(tuple(V2[i] + N[i] * (0.002 + t * w)))
 faces = []
@@ -496,7 +519,7 @@ for v in [g for g in ext["geom"] if isinstance(g, bmesh.types.BMVert)]:
     ragged = 1.0 + 0.5 * math.sin(37 * ang) * math.sin(11 * ang + 1.3)         # uneven ends
     v.co.z -= HS.get("drop_m", 0.025) * (1 - fw) * ragged        # no fringe hanging on the forehead
     d = Vector((v.co.x - hc[0], v.co.y - hc[1], 0)); d.normalize()
-    v.co -= d * 0.006
+    v.co -= d * 0.012
 bmesh.ops.recalc_face_normals(hb, faces=hb.faces[:])
 hme = bpy.data.meshes.new(f"{NAME}_hair"); hb.to_mesh(hme); hb.free()
 hair = bpy.data.objects.new(f"{NAME}_hair", hme); bpy.context.collection.objects.link(hair)
@@ -513,56 +536,96 @@ for p in hme2.polygons:
         co = hme2.vertices[hme2.loops[li].vertex_index].co
         hl_uv.data[li].uv = (math.atan2(co.y, co.x - hc[0]) / (2 * math.pi) * 6, co.z * 8)
 
-# ---------------------------------------------------------------- 5) glasses
+# ---------------------------------------------------------------- 5) glasses: from the photo's frame lines when given
 GL = SPEC.get("glasses")
 gl_obj = None
-if GL:
+
+
+def tube(bm_, pts, r=0.0011, closed=True, n=6):
+    pts = [Vector(tuple(p)) for p in pts]
+    m = len(pts)
+    rings = []
+    for i, p in enumerate(pts):
+        a_ = pts[(i + 1) % m] if closed or i + 1 < m else pts[i]
+        b_ = pts[i - 1] if closed or i > 0 else pts[i]
+        t = (a_ - b_).normalized()
+        u = t.orthogonal().normalized(); w_ = t.cross(u)
+        rings.append([bm_.verts.new(p + r * (math.cos(2 * math.pi * k / n) * u + math.sin(2 * math.pi * k / n) * w_)) for k in range(n)])
+    for i in range(m if closed else m - 1):
+        A_, B_ = rings[i], rings[(i + 1) % m]
+        for k in range(n):
+            bm_.faces.new((A_[k], A_[(k + 1) % n], B_[(k + 1) % n], B_[k]))
+
+
+GPX = FRONT.get("glasses_px") if FRONT else None
+if GL and GPX:
+    # photo px -> model (y, z): the similarity taking the photo's eye centres to the model's (the frame is placed
+    # relative to the eyes as in the photo), x = in front of the eyes
+    pe_l, pe_r = np.array(FRONT["landmarks_px"]["l_eye"], float), np.array(FRONT["landmarks_px"]["r_eye"], float)
+    me_l, me_r = LM3["l_eye"][1:], LM3["r_eye"][1:]
+    pv, mv = pe_l - pe_r, me_l - me_r
+    scl = np.linalg.norm(mv) / np.linalg.norm(pv)
+    ang = math.atan2(mv[1], mv[0]) - math.atan2(-pv[1], pv[0])
+    Rs = np.array([[math.cos(ang), -math.sin(ang)], [math.sin(ang), math.cos(ang)]])
+    xg = 0.5 * (LM3["l_eye"][0] + LM3["r_eye"][0]) + GL.get("ahead_of_eyes_m", 0.022)
+
+    def to3d(px):
+        d_ = np.array(px, float) - 0.5 * (pe_l + pe_r)
+        yz = 0.5 * (me_l + me_r) + scl * (Rs @ np.array([d_[0], -d_[1]]))
+        return np.array([xg, yz[0], yz[1]])
+
+    def densify(pl, closed, step=6.0):
+        pts = [np.array(p, float) for p in pl] + ([np.array(pl[0], float)] if closed else [])
+        out = []
+        for p0, p1 in zip(pts[:-1], pts[1:]):
+            n_ = max(1, int(np.linalg.norm(p1 - p0) / step))
+            out += [p0 + (p1 - p0) * k / n_ for k in range(n_)]
+        if not closed:
+            out.append(pts[-1])
+        return out
+
     gb = bmesh.new()
-
-    def tube(pts, r=0.0011, closed=True, n=6):
-        pts = [Vector(p) for p in pts]
-        m = len(pts)
-        rings = []
-        for i, p in enumerate(pts):
-            a = pts[(i + 1) % m] if closed or i + 1 < m else pts[i]
-            b_ = pts[i - 1] if closed or i > 0 else pts[i]
-            t = (a - b_).normalized()
-            u = t.orthogonal().normalized(); w_ = t.cross(u)
-            rings.append([gb.verts.new(p + r * (math.cos(2 * math.pi * k / n) * u + math.sin(2 * math.pi * k / n) * w_)) for k in range(n)])
-        for i in range(m if closed else m - 1):
-            A_, B_ = rings[i], rings[(i + 1) % m]
-            for k in range(n):
-                gb.faces.new((A_[k], A_[(k + 1) % n], B_[(k + 1) % n], B_[k]))
-
-    lw, lh = GL.get("lens_w_m", 0.052), GL.get("lens_h_m", 0.04)
-    centres = {}
-    for side in ("l", "r"):
-        e = LM3[f"{side}_eye"]
-        cx = LM3["nose"][0] - GL.get("behind_nose_tip_m", 0.012)
-        cy = e[1] + (1 if side == "l" else -1) * GL.get("out_of_eye_m", 0.004)
-        cz = e[2] - GL.get("below_eye_m", 0.006)
-        centres[side] = (cx, cy, cz)
-        pts = []
-        for k in range(28):                                  # rounded rectangle in the y-z plane
-            a = 2 * math.pi * k / 28
-            yy = math.copysign(abs(math.cos(a)) ** 0.5, math.cos(a)) * lw / 2
-            zz = math.copysign(abs(math.sin(a)) ** 0.6, math.sin(a)) * lh / 2
-            pts.append((cx - 0.004 * (yy / (lw / 2)) ** 2 * (1 if side == "l" else 1), cy + yy, cz + zz))
-        tube(pts)
-    l, r = centres["l"], centres["r"]
-    for dz in (lh / 2 - 0.002, lh / 2 - 0.009):
-        tube([(l[0], l[1] - lw / 2, l[2] + dz), ((l[0] + r[0]) / 2 + 0.002, 0.0, l[2] + dz + 0.002), (r[0], r[1] + lw / 2, r[2] + dz)], closed=False)
-    ear_x = hc[0] - 0.005
-    for c, sg in ((l, 1), (r, -1)):
-        y_out = c[1] + sg * lw / 2
-        tube([(c[0] - 0.004, y_out, c[2] + lh / 2 - 0.006), (ear_x + 0.03, y_out + sg * 0.008, c[2] + lh / 2 - 0.004),
-              (ear_x, y_out + sg * 0.008, c[2] - 0.005)], closed=False)
+    for nm, pl in GPX.items():
+        if nm.endswith("temple"):
+            continue
+        closed = nm.endswith("rim")
+        tube(gb, [to3d(p) for p in densify(pl, closed)], closed=closed)
+    for nm in ("r_temple", "l_temple"):
+        if nm in GPX:
+            h = to3d(GPX[nm][0]); sg = 1.0 if h[1] > 0 else -1.0
+            tube(gb, [h, (hc[0] + 0.03, h[1] + sg * 0.008, h[2] - 0.002), (hc[0] - 0.01, h[1] + sg * 0.004, h[2] - 0.012),
+                      (hc[0] - 0.035, h[1], h[2] - 0.035)], closed=False)
     gme = bpy.data.meshes.new(f"{NAME}_glasses"); gb.to_mesh(gme); gb.free()
     gl_obj = bpy.data.objects.new(f"{NAME}_glasses", gme); bpy.context.collection.objects.link(gl_obj)
     gme.materials.append(MATS["glasses"])
 
+# ---------------------------------------------------------------- 5b) eyeballs (the helper eyes were removed with the
+# helpers): spheres where they were, with the photo projected (closed eyes in the photo -> closed eyelids)
+eye_objs = []
+for sd in (("l", "r") if SPEC.get("eyeballs", False) else ()):
+    r_, off = EYE_R[sd]
+    c = LM3[f"{sd}_eye"] + off
+    eb = bmesh.new(); eb.loops.layers.uv.new("UVMap")
+    bmesh.ops.create_uvsphere(eb, u_segments=32, v_segments=20, radius=r_, calc_uvs=True)
+    bmesh.ops.translate(eb, verts=eb.verts[:], vec=Vector(tuple(c)))
+    em = bpy.data.meshes.new(f"{NAME}_eye_{sd}"); eb.to_mesh(em); eb.free()
+    eo = bpy.data.objects.new(f"{NAME}_eye_{sd}", em); bpy.context.collection.objects.link(eo)
+    for p in em.polygons:
+        p.use_smooth = True
+    TSe = 256
+    acc_e = np.zeros((TSe, TSe, 3)); ws_e = np.zeros((TSe, TSe))
+    if PHOTO is not None:
+        Ve = np.array([v.co[:] for v in em.vertices]); Ne = (Ve - c) / r_
+        bake(PHOTO, CAM, list(em.polygons), Ve, Ne, em.uv_layers["UVMap"], TSe, acc_e, ws_e, w0=-0.2)
+    base_e = np.array(COL["skin"])
+    img_e = np.where((ws_e > 1e-6)[..., None], acc_e / np.maximum(ws_e, 1e-6)[..., None], base_e)
+    img_e = img_e * np.clip(ws_e, 0, 1)[..., None] + base_e * (1 - np.clip(ws_e, 0, 1)[..., None])
+    path_e = os.path.join(TEX, f"{NAME}_eye_{sd}.png"); write_image(path_e, img_e)
+    em.materials.append(mat(f"eye_{sd}", rough=0.5, tex=path_e))
+    eye_objs.append(eo)
+
 # ---------------------------------------------------------------- weights for the extra parts, parent to the rig
-for ob, bone in ((hair, "head"), (gl_obj, "head")):
+for ob, bone in [(hair, "head"), (gl_obj, "head")] + [(e, "head") for e in eye_objs]:
     if ob is None:
         continue
     g = ob.vertex_groups.new(name=bone)
