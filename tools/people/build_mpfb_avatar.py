@@ -354,13 +354,20 @@ rng = np.random.default_rng(7)
 
 
 def write_image(path, rgb):
-    """rgb: sRGB values 0-1 (stored as bytes, the material reads them as sRGB)."""
-    h, w, _ = rgb.shape
-    img = bpy.data.images.new(os.path.basename(path), w, h, alpha=False)
-    px = np.ones((h, w, 4), np.float32); px[..., :3] = np.clip(rgb, 0, 1)
-    img.pixels.foreach_set(px[::-1].ravel())          # Blender images are bottom-up
-    img.filepath_raw = path; img.file_format = "PNG"; img.save()
-    return img
+    """rgb: sRGB values 0-1 -> a plain 8-bit PNG (IHDR, IDAT, IEND only). Blender 5.2's own PNGs carry eXIf, oFFs and
+    cHRM chunks, and Isaac's RTX did not read them: the textured materials came out white (2026-11-26)."""
+    import struct
+    import zlib
+    arr = (np.clip(rgb, 0, 1) * 255 + 0.5).astype(np.uint8)
+    h, w, _ = arr.shape
+    raw = b"".join(b"\x00" + arr[r].tobytes() for r in range(h))
+
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+    with open(path, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+                + chunk(b"IDAT", zlib.compress(raw, 6)) + chunk(b"IEND", b""))
+    return path
 
 
 def noise(n, scale, octaves=4):
@@ -667,9 +674,20 @@ for m in rest:
     sc.append(Gf.Vec3h(1, 1, 1))
 anim.CreateTranslationsAttr(tr); anim.CreateRotationsAttr(rot); anim.CreateScalesAttr(sc)
 UsdSkel.BindingAPI.Apply(skel.GetPrim()).CreateAnimationSourceRel().SetTargets([anim.GetPath()])
-for p in stg.Traverse():
+from pxr import Sdf, UsdLux  # noqa: E402
+
+for p in list(stg.Traverse()):
     if p.IsA(UsdGeom.Mesh):
         UsdGeom.Mesh(p).CreateDoubleSidedAttr(True)
+    # texture paths anchored to this file ("textures/x.png" is a search path: Isaac did not find it, the textured
+    # materials came out white, 2026-11-26)
+    a_ = p.GetAttribute("inputs:file")
+    if a_ and a_.Get() is not None:
+        ap = a_.Get().path
+        if ap and not ap.startswith(("./", "../", "/")):
+            a_.Set(Sdf.AssetPath("./" + ap))
+    if p.HasAPI(UsdLux.LightAPI) or p.GetTypeName().endswith("Light"):     # the Blender world's light: not ours
+        stg.RemovePrim(p.GetPath())
 UsdGeom.SetStageUpAxis(stg, UsdGeom.Tokens.z); UsdGeom.SetStageMetersPerUnit(stg, 1.0)
 stg.SetDefaultPrim(stg.GetPrimAtPath(f"/{NAME}"))
 bh = {b.name: (np.array(b.head_local[:]), np.array(b.tail_local[:])) for b in arm.data.bones}
