@@ -14,8 +14,10 @@
 | `hall_v2/assets/<물체>/` | 문, 화이트보드, 둥근 탁자, 소화기, 조명, 스크린 케이스, 무대 계단 USD + 텍스처 + 레이 캐스트용 삼각형(`*_tris.npz`) | |
 | `hall_v2/hall_v2_flat_raycast.npz` | 홀 메시의 삼각형과 부품 이름 (트랙 배치를 검사할 때 CPU로 씀) | 0.2 MB |
 | `hall_v2/hall_v2_layout.json` | 홀의 치수와 물체 배치 (트랙 배치 도구가 방 좌표계를 읽음) | 0.4 MB |
+| `room_i104/room_i104_flat.usda` | 연구실 I104호 트윈 (12.6 × 29.1 m, L자, 천장 4.54 m). 벽·바닥·기둥은 라이다 지도에서, 가구와 바닥의 알루미늄 덕트는 물체마다 따로 만든 USD(`room_i104/objects/<이름>/`)를 참조. 방 좌표계: 바닥 z = 0, 벽이 x, y축을 따름 | 6.6 MB (전부) |
+| `room_i104/room_i104_spec.json`, `room_i104_objects.json` | 방의 벽·기둥·문 치수, 물체 목록(종류, 중심, 크기, 덕트 중심선) | |
 
-모두 합쳐 61 MB(에셋 파일 84개), 릴리스 묶음(`tar.zst`)은 15.5 MB다. git LFS 없이 일반 git으로 둔다.
+모두 합쳐 약 72 MB(에셋 파일 131개; room_i104를 더하기 전 0.1.1-beta는 61 MB, 84개, 릴리스 묶음 `tar.zst` 15.5 MB). git LFS 없이 일반 git으로 둔다.
 
 차의 설정(치수, 구동기, 센서 장착)은 `sim`의 `unicorn_sim/vehicles/`에 있고, USD는 `unicorn_sim.paths.car_usd()`로 이 묶음에서 찾는다.
 덕트 트랙은 코드가 메시를 만들고(`sim`의 `unicorn_sim/worlds/duct/`), 덕트 천 무늬 두 장도 코드와 함께 있다.
@@ -47,6 +49,8 @@ racing-sim fetch-assets <묶음이 있는 폴더 또는 host:폴더>     # = sim
 - 홀 v2: 2026-11-11의 라이다 지도에서 Blender로 만든 홀 v1에, 2026-11-23에 찍은 홀 영상에서 뽑은 물체 위치·크기·색을 더했다.
   사람과 책상은 넣지 않았다. 만든 코드는 `sim2real`의 `blender/b2_hall_v2.py`, `blender/hall_v2_assets.py`,
   `scripts/scene/hall_v2_layout.py`. Blender 원본(`.blend`)은 넣지 않았다.
+- I104호: 2026-11-26 방을 걸으며 만든 MID-360 지도에서 벽·바닥·기둥을 맞추고, 물체는 목록(종류는 카메라 프레임으로 확인)을
+  지도에 맞춘 뒤 종류별 Blender 모델로 만들었다(`tools/room_i104/README.md`). 의자, 모니터 선, 작은 물건은 넣지 않았다.
 - `hall_v2_layout.json`의 `source` 항목에 있던 연구실 내부 경로는 `<lab-internal>/<파일 이름>`으로 바꿨다.
 
 라이선스: MIT (`LICENSE`), 제3자 것은 `NOTICE.md`.
