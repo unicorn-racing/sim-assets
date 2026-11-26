@@ -113,6 +113,58 @@ def textures():
     print("textures in", TEX)
 
 
+def outline_json(name, geom, note):
+    """Write parts/<name>.json in the part_outline.py format (u right, v up, centred) for X() parts drawn here, not from a photo."""
+    g = geom.simplify(0.05)
+    lo = np.array(g.bounds[:2]); hi = np.array(g.bounds[2:])
+    c = 0.5 * (lo + hi)
+    outer = (np.array(g.exterior.coords)[:-1] - c).round(3).tolist()
+    holes = [(np.array(i.coords)[:-1] - c).round(3).tolist() for i in g.interiors]
+    json.dump({"photo": None, "note": note, "size_mm": (hi - lo).round(2).tolist(), "area_mm2": round(g.area, 1),
+               "outer_mm": outer, "holes_mm": holes}, open(os.path.join(HERE, "parts", f"{name}.json"), "w"), indent=1)
+
+
+def drawn_parts():
+    """Outlines of parts seen in the full-chassis photos but not photographed alone (2026-11-26)."""
+    from shapely.affinity import scale as sscale
+    deck = rrect(-125, 125, -14.5, 14.5, 8)
+    for x in (-82, -27, 27, 82):
+        deck = deck.difference(sscale(Point(x, 0).buffer(1, resolution=16), 15, 6.5))
+    outline_json("center_deck", deck, "img23 (deck beside the car) / img34 (mounted): 250 x 29 mm, four oval holes")
+    bump = Polygon([(-25, -70), (-25, 70), (15, 62), (32, 40), (35, 0), (32, -40), (15, -62)]).buffer(3, resolution=6)
+    for y in (-44, 44):
+        bump = bump.difference(rrect(-14, 0, y - 7, y + 7, 1.5))
+    outline_json("front_bumper", bump, "img20/img34 (Traxxas bumper, about 140 x 60 mm, two square body-post holes)")
+    print("drawn parts: center_deck, front_bumper")
+
+
+def tire_textures(n=1024):
+    """Pin tread (img27): square pins about 3.5 mm on a 5 mm pitch, 11 rows across the 55 mm tread. u around the tyre (0..1 =
+    the circumference, 2 pi 60 mm), v across. Albedo (black rubber, the pin tops a little lighter) and a normal map."""
+    W, H = 2048, 256
+    circ, width = 2 * math.pi * 60.0, 55.0
+    u = (np.arange(W) + 0.5) / W * circ
+    v = (np.arange(H) + 0.5) / H * width
+    uu, vv = np.meshgrid(u, v)
+    pitch, pin = 5.0, 3.4
+    fu = (uu % pitch) / pitch; fv = (vv % pitch) / pitch
+    hu = np.clip((pin / pitch / 2 - np.abs(fu - 0.5)) * pitch / 0.5, 0, 1)
+    hv = np.clip((pin / pitch / 2 - np.abs(fv - 0.5)) * pitch / 0.5, 0, 1)
+    h = hu * hv                                   # pin height 0..1
+    rng = np.random.default_rng(7)
+    alb = 0.020 + 0.018 * h + 0.004 * rng.normal(0, 1, h.shape)
+    gy, gx = np.gradient(h)
+    nx, ny = -gx * 6, -gy * 6
+    L = np.sqrt(nx ** 2 + ny ** 2 + 1)
+    nrm = np.stack([nx / L, ny / L, 1 / L], -1) * 0.5 + 0.5
+    Image.fromarray((np.clip(np.power(np.clip(alb, 0, 1), 1 / 2.2), 0, 1) * 255).astype(np.uint8)).convert("RGB").save(
+        os.path.join(TEX, "tire_pins_albedo.png"))
+    Image.fromarray((nrm * 255).astype(np.uint8)).save(os.path.join(TEX, "tire_pins_normal.png"))
+    print("tyre textures")
+
+
 if __name__ == "__main__":
     plate()
     textures()
+    drawn_parts()
+    tire_textures()

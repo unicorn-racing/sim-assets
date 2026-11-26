@@ -180,18 +180,36 @@ def place(o, pos, R):
     return o
 
 
-def lathe(name, prof, n=48, cap=True):
-    """Surface of revolution about local z from profile [(r, z)] in metres (open profile, r > 0)."""
-    verts, faces = [], []
+def lathe(name, prof, n=48, cap=True, uv_v=None):
+    """Surface of revolution about local z from profile [(r, z)] in metres (open profile, r > 0). With uv_v (one v per profile
+    point) the mesh gets UVs u = angle / 2 pi (a seam column is duplicated), v = uv_v."""
+    verts, faces, uvs = [], [], []
     m = len(prof)
-    for i in range(n):
+    cols = n + 1 if uv_v is not None else n
+    for i in range(cols):
         a = 2 * math.pi * i / n
         verts += [(r * math.cos(a), r * math.sin(a), z) for r, z in prof]
+        if uv_v is not None:
+            uvs += [(i / n, vv) for vv in uv_v]
     for i in range(n):
-        j = (i + 1) % n
+        j = (i + 1) if uv_v is not None else (i + 1) % n
         for k in range(m - 1):
             faces.append((i * m + k, j * m + k, j * m + k + 1, i * m + k + 1))
-    return mesh_from(name, verts, faces)
+    return mesh_from(name, verts, faces, uvs if uv_v is not None else None)
+
+
+def seg_matrix(p0, p1):
+    """4x4 placing local z along p0 -> p1 (metres), origin at the midpoint."""
+    a, b = Vector(p0), Vector(p1)
+    d = (b - a).normalized()
+    R = d.to_track_quat("Z", "Y").to_matrix().to_4x4()
+    return Matrix.Translation((a + b) / 2) @ R
+
+
+def bevel(o, w=0.0006):
+    m = o.modifiers.new("bevel", "BEVEL")
+    m.width = w; m.segments = 2; m.limit_method = "ANGLE"
+    return o
 
 
 def helix_tube(name, r_coil, r_wire, turns, length, n_path=24, n_ring=8):
@@ -292,6 +310,67 @@ for p in S["parts"]:
         bev = o.modifiers.new("bevel", "BEVEL")
         bev.width = 0.00035; bev.segments = 2; bev.limit_method = "ANGLE"
         continue
+    if p["shape"] == "seg":
+        p0 = [(a - b) * MM for a, b in zip(p["p0"], (bx, by, bz))]
+        p1 = [(a - b) * MM for a, b in zip(p["p1"], (bx, by, bz))]
+        M = seg_matrix(p0, p1)
+        L = p["size"][1] * MM
+        n = p["name"]
+        if look == "rod":
+            parts = [(cyl(n, p["size"][0], p["size"][1], (0, 0, 0), "z"), 0.0, p["mat"])]
+        elif look == "link":           # turnbuckle: steel rod, black rod ends, steel balls
+            parts = [(cyl(n, 3.5, p["size"][1] - 18, (0, 0, 0), "z"), 0.0, "steel")]
+            for sg in (-1, 1):
+                parts.append((cyl(f"{n}_end{sg}", 7.5, 13, (0, 0, 0), "z"), sg * (L / 2 - 0.0085), "black_plastic"))
+                parts.append((cyl(f"{n}_ball{sg}", 6, 7, (0, 0, 0), "x"), sg * (L / 2 - 0.002), "steel"))
+        elif look == "cvd":            # driveshaft with two rubber boots
+            parts = [(cyl(n, p["size"][0], p["size"][1], (0, 0, 0), "z"), 0.0, "black_plastic")]
+            for sg in (-1, 1):
+                parts.append((cyl(f"{n}_boot{sg}", 16, 16, (0, 0, 0), "z"), sg * (L / 2 - 0.009), "rubber"))
+        elif look == "shock":          # p0 = upper eye (tower), p1 = lower eye (arm); local +z points to the lower eye
+            parts = [(cyl(n + "_body", 14, 40, (0, 0, 0), "z"), -L / 2 + 0.026, "blue_anodized"),
+                     (cyl(n + "_cap", 17, 6, (0, 0, 0), "z"), -L / 2 + 0.008, "blue_anodized"),
+                     (cyl(n + "_collar", 22, 4, (0, 0, 0), "z"), -L / 2 + 0.030, "blue_anodized"),
+                     (cyl(n + "_rod", 3.2, 30, (0, 0, 0), "z"), L / 2 - 0.022, "steel"),
+                     (helix_tube(n + "_spring", 0.0105, 0.0012, 7, 0.046), L / 2 - 0.029, "gold"),
+                     (cyl(n + "_seat", 21, 3, (0, 0, 0), "z"), L / 2 - 0.006, "blue_anodized"),
+                     (cyl(n + "_eye_hi", 8, 8, (0, 0, 0), "x"), -L / 2, "blue_anodized"),
+                     (cyl(n + "_eye_lo", 8, 8, (0, 0, 0), "x"), L / 2, "black_plastic")]
+        else:
+            raise ValueError(look)
+        for o, off, mat in parts:
+            o.matrix_world = M @ Matrix.Translation((0, 0, off)) @ o.matrix_world
+            add(o, p["body"], mat)
+        continue
+    if p["shape"] == "box" and look:
+        n = p["name"]
+        sx, sy, sz = p["size"]
+        lx, ly, lz = local
+        if look == "servo":
+            add(bevel(box(n, p["size"], local), 0.0008), p["body"], "black_plastic")
+            add(box(n + "_label", (sx * 0.92, sy * 0.95, 0.6), (lx, ly, lz + sz * MM / 2 + 0.0002)), p["body"], "rim")
+            add(box(n + "_stripe", (sx * 0.92, sy * 0.18, 0.7), (lx, ly - sy * 0.25 * MM, lz + sz * MM / 2 + 0.0003)), p["body"], "red")
+            add(cyl(n + "_spline", 6, 5, (lx + sx * 0.3 * MM, ly, lz + sz * MM / 2 + 0.0025), "z"), p["body"], "steel")
+        elif look == "pcb":
+            add(box(n, (sx, sy, 1.6), (lx, ly, lz - sz * MM / 2 + 0.0008)), p["body"], p["mat"])
+            for k, (fx, fy, w, d, h, m_) in enumerate([(-0.25, -0.2, 0.3, 0.25, sz - 2, "black_anodized"),
+                                                        (0.2, 0.25, 0.25, 0.2, sz * 0.6, "rim"),
+                                                        (0.3, -0.3, 0.15, 0.3, sz * 0.5, "black_plastic"),
+                                                        (-0.3, 0.3, 0.2, 0.15, sz * 0.4, "steel")]):
+                add(box(f"{n}_c{k}", (sx * w, sy * d, h), (lx + fx * sx * MM, ly + fy * sy * MM,
+                                                          lz - sz * MM / 2 + 0.0016 + h * MM / 2)), p["body"], m_)
+        elif look == "nuc":
+            add(bevel(box(n, p["size"], local), 0.004), p["body"], p["mat"])
+            add(box(n + "_sticker", (22, 34, 0.4), (lx + 0.03, ly - 0.035, lz + sz * MM / 2 + 0.0002)), p["body"], "rim")
+        elif look == "lidar":
+            add(bevel(box(n + "_base", (sx, sy, sz * 0.55), (lx, ly, lz - sz * MM * 0.225)), 0.002), p["body"], "black_plastic")
+            add(cyl(n + "_head", 42, sz * 0.45, (lx, ly, lz + sz * MM * 0.275), "z"), p["body"], "black_anodized")
+            add(cyl(n + "_window", 43, sz * 0.18, (lx, ly, lz + sz * MM * 0.27), "z"), p["body"], "glass_dark")
+        elif look == "carrier":
+            add(bevel(box(n, p["size"], local), 0.0015), p["body"], p["mat"])
+        else:
+            raise ValueError(look)
+        continue
     if p["shape"] == "cyl" and look:
         d, L = p["size"][0] * MM, p["size"][1] * MM
         R = axis_rot(p["axis"])
@@ -332,26 +411,26 @@ for p in S["parts"]:
                 o.matrix_world = Matrix.Translation(Vector(local)) @ Rm @ Matrix.Translation(Vector(off)) @ o.matrix_world
                 add(o, p["body"], mat)
             continue
-        if look == "wheel":       # placeholder wheel: rounded tyre (lathe), rim with six spokes and a hub
+        if look == "wheel":       # tyre with the pin tread (UV textured), white dish rim (img26), blue hex nut
             r, w = d / 2, L
-            prof = [(r - 0.017, -w / 2), (r - 0.006, -w / 2), (r - 0.0015, -w / 2 + 0.004), (r, -w / 2 + 0.010), (r, w / 2 - 0.010),
-                    (r - 0.0015, w / 2 - 0.004), (r - 0.006, w / 2), (r - 0.017, w / 2)]
+            rr = r - 0.0155                        # rim radius (img26: rim 0.76 of the tyre diameter)
+            prof = [(rr, -w / 2), (r - 0.007, -w / 2), (r - 0.002, -w / 2 + 0.004), (r, -w / 2 + 0.009),
+                    (r, w / 2 - 0.009), (r - 0.002, w / 2 - 0.004), (r - 0.007, w / 2), (rr, w / 2)]
+            vv = [0.0, 0.0, 0.03, 0.08, 0.92, 0.97, 1.0, 1.0]
             Rw = axis_rot("y")
-            tire = place(lathe(n, prof), local, Rw); add(tire, p["body"], "rubber")
-            barrel = place(lathe(n + "_barrel", [(r - 0.017, -w / 2 + 0.001), (r - 0.017, w / 2 - 0.001)], cap=False), local, Rw)
+            tire = place(lathe(n, prof, n=96, uv_v=vv), local, Rw)
+            add(tire, p["body"], "tire_pins")
+            barrel = place(lathe(n + "_barrel", [(rr, -w / 2 + 0.001), (rr, w / 2 - 0.001)], cap=False), local, Rw)
             add(barrel, p["body"], "rim")
             s_ = p.get("side", 1)
-            face = (local[0], local[1] + s_ * (w / 2 - 0.004), local[2])
-            disc = cyl(n + "_hub", 22, 6, face, "y"); add(disc, p["body"], "rim")
-            for k in range(6):
-                a = 2 * math.pi * k / 6
-                sp = mesh_from(f"{n}_spoke{k}", [(x, y, z) for x in (-0.0035, 0.0035) for y in (-0.003, 0.003) for z in (0.008, r - 0.018)],
-                               [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
-                # spoke along local z (radial), turned about the wheel axis (car y) by a
-                M = Matrix.Rotation(a, 3, "Y") @ Matrix.Rotation(math.pi / 2, 3, "Z")
-                sp.matrix_world = Matrix.Translation(Vector(face)) @ M.to_4x4()
-                add(sp, p["body"], "rim")
-            nut = cyl(n + "_nut", 9, 8, (local[0], local[1] + s_ * (w / 2 + 0.001), local[2]), "y"); add(nut, p["body"], "steel")
+            for sgn, depth in ((1, 0.008), (-1, 0.002)):
+                face = (local[0], local[1] + s_ * sgn * (w / 2 - depth), local[2])
+                add(cyl(f"{n}_dish{sgn}", 2 * rr / MM, 2.0, face, "y"), p["body"], "rim")
+            hub = (local[0], local[1] + s_ * (w / 2 - 0.006), local[2])
+            add(cyl(n + "_hubring", 26, 6, hub, "y"), p["body"], "rim")
+            nut = prism(n + "_nut", [circle_mm(9.5, 6)], -0.004, 0.004)
+            place(nut, (local[0], local[1] + s_ * (w / 2 - 0.001), local[2]), axis_rot("y"))
+            add(nut, p["body"], ["blue_anodized", "blue_anodized"])
             continue
         raise ValueError(look)
     if p["shape"] == "box":

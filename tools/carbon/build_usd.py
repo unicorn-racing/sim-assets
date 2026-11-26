@@ -52,6 +52,11 @@ def part_inertia(p):
         if p.get("tilt_deg"):
             t = math.radians(p["tilt_deg"]); R = np.array([[1, 0, 0], [0, math.cos(t), -math.sin(t)], [0, math.sin(t), math.cos(t)]])
             I = R @ I @ R.T
+    elif p["shape"] == "seg":
+        r, L = 0.5 * p["size"][0] * MM, p["size"][1] * MM
+        dvec = (np.array(p["p1"], float) - np.array(p["p0"], float)); dvec /= np.linalg.norm(dvec)
+        ia, ip = 0.5 * m * r * r, m * (3 * r * r + L * L) / 12
+        I = ip * np.eye(3) + (ia - ip) * np.outer(dvec, dvec)
     elif p["shape"] == "extrude":
         d = json.load(open(os.path.join(cs.HERE, "parts", f"{p['outline']}.json")))
         a_, b_, c_ = d["size_mm"][0] * MM, d["size_mm"][1] * MM, p["size"][0] * MM
