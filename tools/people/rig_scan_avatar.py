@@ -165,6 +165,77 @@ BONES = list(CHILD)
 SEGS = [(PAR[k], k) for k in PAR if PAR[k]] + [("chest", "l_shoulder"), ("chest", "r_shoulder")]
 print("[rig] crotch %.3f arm line %.3f span %.3f" % (crotch, arm_z, arm_w), {k: np.round(v, 3).tolist() for k, v in P.items() if k in ("l_shoulder", "l_wrist", "l_hip", "neck")})
 
+# --- 2b) geometric pre-pose: bend the T-pose arms down into an A pose before rigging. The rotation angle grows
+# smoothly across the shoulder cap (from where the torso's side is to past the shoulder joint), so the shoulder rounds
+# off instead of staying a horizontal shelf (one bone rotating the whole arm made a "coat hanger" shoulder); the
+# forearm twists so the palms face the body. The rig is then built on this pose (no big rotations at run time).
+PREPOSE = opt("--prepose-deg", 78.0)
+if PREPOSE > 0:
+    th = math.radians(PREPOSE)
+    PIVOTS = []
+    for sd, sg in (("l", 1), ("r", -1)):
+        sh = P[f"{sd}_shoulder"]
+        y_in, y_out = 0.70 * abs(sh[1]), abs(sh[1]) + opt("--cap-m", 0.06)      # the cap where the angle ramps up
+        # pivot on the top surface of the shoulder (the acromion): the top stays, the armpit folds into the torso
+        # (a pivot at the arm's centre line pushed the top of the arm outwards: balloon shoulders)
+        py_ = abs(sh[1]) + opt("--pivot-out-m", 0.03)
+        sl = V[(np.abs(sg * V[:, 1] - py_) < 0.015) & (np.abs(V[:, 2] - arm_z) < 0.15)]
+        pz_ = (float(np.percentile(sl[:, 2], 95)) if len(sl) else arm_z + 0.06) - opt("--pivot-below-top-m", 0.035)
+        pivot = np.array([0.0, sg * py_, pz_]); PIVOTS.append(pivot)
+        ay = sg * V[:, 1]
+        u = np.clip((ay - y_in) / (y_out - y_in), 0, 1); u = u * u * (3 - 2 * u)
+        # only the arm and the shoulder above the armpit: below it, the torso's side keeps still
+        gate = np.clip((V[:, 2] - (arm_z - 0.16)) / 0.06, 0, 1)
+        gate = np.maximum(gate, np.clip((ay - (abs(sh[1]) + 0.10)) / 0.05, 0, 1) * (V[:, 2] > arm_z - 0.5))
+        w = u * gate
+        a = -sg * th * w
+        dy, dz = V[:, 1] - pivot[1], V[:, 2] - pivot[2]
+        V[:, 1] = pivot[1] + dy * np.cos(a) - dz * np.sin(a)
+        V[:, 2] = pivot[2] + dy * np.sin(a) + dz * np.cos(a)
+
+        def rot_pt(q):
+            dq = q - pivot; aa = -sg * th
+            return np.array([q[0], pivot[1] + dq[1] * math.cos(aa) - dq[2] * math.sin(aa), pivot[2] + dq[1] * math.sin(aa) + dq[2] * math.cos(aa)])
+        for k in ("elbow", "wrist", "hand"):
+            P[f"{sd}_{k}"] = rot_pt(P[f"{sd}_{k}"])
+        P[f"{sd}_shoulder"] = np.array([0.0, sg * (abs(sh[1]) - 0.01), pivot[2] - 0.06])   # joint centre under the acromion
+        # forearm twist (palms to the body), ramping from the elbow to the wrist, about the forearm's axis
+        e, wr = P[f"{sd}_elbow"], P[f"{sd}_wrist"]
+        ax_ = (wr - e) / np.linalg.norm(wr - e)
+        t_ = ((V - e) @ ax_) / np.linalg.norm(wr - e)
+        rad = np.linalg.norm((V - e) - np.outer((V - e) @ ax_, ax_), axis=1)
+        on = (t_ > -0.1) & (rad < 0.12) & (w > 0.95)        # arm vertices only (not the jacket's hem by the hand)
+        tw = np.clip(t_, 0, 1.2) * math.radians(opt("--twist-deg", 70.0)) * sg
+        for i in np.flatnonzero(on):
+            r_ = V[i] - e; k_ = ax_; c_, s_ = math.cos(tw[i]), math.sin(tw[i])
+            V[i] = e + r_ * c_ + np.cross(k_, r_) * s_ + k_ * (k_ @ r_) * (1 - c_)
+    # shoulder slope: in the T pose the line from the neck to the shoulder is raised with the arms; drop the top of
+    # each shoulder (more towards the outside) so it slopes down from the neck as when the arms hang
+    drop = opt("--slope-drop-m", 0.04)
+    if drop > 0:
+        for pv in PIVOTS:
+            sg_ = 1.0 if pv[1] > 0 else -1.0
+            ay = sg_ * V[:, 1]
+            u = np.clip((ay - 0.09) / (abs(pv[1]) + 0.03 - 0.09), 0, 1); u = u * u * (3 - 2 * u)
+            g = np.clip((V[:, 2] - (pv[2] - 0.12)) / 0.08, 0, 1) * (V[:, 2] < pv[2] + 0.12) * (ay > 0.05)
+            V[:, 2] -= drop * u * g
+    # round the shoulders: Laplacian smoothing of the vertices around each pivot (the bend leaves a corner there)
+    E = np.array([e.vertices[:] for e in me.edges])
+    deg = np.bincount(E.ravel(), minlength=len(V)).astype(float)
+    sm = np.zeros(len(V))
+    for pv in PIVOTS:
+        d = np.linalg.norm(V - pv, axis=1)
+        sm = np.maximum(sm, np.clip(1.0 - d / opt("--round-m", 0.08), 0, 1))
+    for _ in range(int(opt("--round-it", 8))):
+        acc = np.zeros_like(V)
+        np.add.at(acc, E[:, 0], V[E[:, 1]]); np.add.at(acc, E[:, 1], V[E[:, 0]])
+        avg = acc / np.maximum(deg, 1)[:, None]
+        V += (0.5 * sm)[:, None] * (avg - V)
+    for i, v in enumerate(me.vertices):
+        v.co = Vector(V[i])
+    me.update()
+    print(f"[rig] pre-posed the arms {PREPOSE:.0f} deg down with a soft shoulder cap, forearms twisted, shoulders rounded")
+
 # --- 3) armature + weights
 arm_d = bpy.data.armatures.new(f"{NAME}_skeleton"); arm = bpy.data.objects.new(f"{NAME}_rig", arm_d)
 bpy.context.collection.objects.link(arm); bpy.context.view_layer.objects.active = arm
@@ -227,7 +298,7 @@ md.object = arm
 
 # --- 3b) arms down to an A pose with the palms towards the body, baked as the new rest pose (the walk then turns
 # the arms by tens of degrees, not 80+: less shoulder distortion)
-LOWER = opt("--lower-deg", 75.0)
+LOWER = opt("--lower-deg", 0.0)      # rotations of the rig; the pre-pose above does it on the mesh
 if LOWER > 0:
     bpy.context.view_layer.objects.active = arm
     bpy.ops.object.mode_set(mode="POSE")
