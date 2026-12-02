@@ -1,4 +1,52 @@
-# sim-assets
+<!-- ur-header:start -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/unicorn-racing/.github/main/profile/assets/logo-dark.png">
+    <img src="https://raw.githubusercontent.com/unicorn-racing/.github/main/profile/assets/logo-light.png" alt="UNICORN Racing" width="150">
+  </picture>
+</p>
+
+<h1 align="center">sim-assets</h1>
+
+<p align="center"><b>The car, its sensors and the lab hall as USD, for racing-sim</b></p>
+
+<p align="center">
+  <img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-2ED47A?style=flat-square">
+  <img alt="format: USD · UsdPreviewSurface" src="https://img.shields.io/badge/format-USD%20·%20UsdPreviewSurface-6E8BFF?style=flat-square">
+  <img alt="size: 61 MB · 15.5 MB packed" src="https://img.shields.io/badge/size-61%20MB%20·%2015.5%20MB%20packed-9FB0D6?style=flat-square">
+  <img alt="version: 0.1.1-beta" src="https://img.shields.io/badge/version-0.1.1--beta-6E8BFF?style=flat-square">
+</p>
+
+<p align="center"><sub><a href="https://github.com/unicorn-racing/racestack">racestack</a> · <a href="https://github.com/unicorn-racing/pitwall">pitwall</a> · <a href="https://github.com/unicorn-racing/lidar2d-slam">lidar2d-slam</a> · <a href="https://github.com/unicorn-racing/sim">sim</a> · <b>sim-assets</b> · <a href="https://github.com/unicorn-racing/sim2real">sim2real</a> · <a href="https://github.com/unicorn-racing/docs">docs</a></sub></p>
+
+<p align="center">
+  <img src="docs/img/assets.gif" alt="hall twin, textures and the car in the simulator" width="100%">
+</p>
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**🚗 Car**<br>
+UNICORN_5 assembly: chassis, tire material, Mid-360, camera and NUC, referenced by relative paths.
+
+</td>
+<td width="33%" valign="top">
+
+**🏛️ Hall v2**<br>
+The lab hall from a lidar map and phone video: walls, floor, curtains, objects, baked textures.
+
+</td>
+<td width="33%" valign="top">
+
+**📦 One archive**<br>
+<code>racing-sim fetch-assets</code> fetches, checks and unpacks a single release archive.
+
+</td>
+</tr>
+</table>
+
+<!-- ur-header:end -->
 
 `sim`(unicorn-racing 조직의 시뮬레이터 저장소)이 쓰는 큰 파일(코드가 아닌 것)을 모은 저장소다. 버전 0.1.1-beta.
 
