@@ -17,6 +17,8 @@
   <img alt="version: 0.1.1-beta" src="https://img.shields.io/badge/version-0.1.1--beta-6E8BFF?style=flat-square">
 </p>
 
+<p align="center"><b>English</b> · <a href="README.ko.md">한국어</a></p>
+
 <p align="center"><sub><a href="https://github.com/unicorn-racing/racestack">racestack</a> · <a href="https://github.com/unicorn-racing/pitwall">pitwall</a> · <a href="https://github.com/unicorn-racing/lidar2d-slam">lidar2d-slam</a> · <a href="https://github.com/unicorn-racing/sim">sim</a> · <b>sim-assets</b> · <a href="https://github.com/unicorn-racing/sim2real">sim2real</a> · <a href="https://github.com/unicorn-racing/docs">docs</a></sub></p>
 
 <p align="center">
@@ -48,7 +50,6 @@ The lab hall from a lidar map and phone video: walls, floor, curtains, objects, 
 
 <!-- ur-header:end -->
 
-**English** · [한국어](README.ko.md)
 
 This repository holds the large files (not code) that `sim` (the simulator repository of the unicorn-racing organization) uses. Version 0.1.1-beta.
 
