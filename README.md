@@ -59,6 +59,7 @@ This repository holds the large files (not code) that `sim` (the simulator repos
 | `car/chassis/SRX/SRC_dw.usd`, `SRC_simple.usd` | Chassis (double wishbone, light slider chassis) | 11 MB, 1.9 MB |
 | `car/materials/tire_compliant.usd` | Tire physics material | 1 KB |
 | `car/devices/{cam,mid360,nuc}/*.usd` | Camera, Mid-360 and NUC exteriors (manufacturers' public CAD, `NOTICE.md`) | 15 MB |
+| `car/devices/detection_box/` | RoboRacer detection box (130 × 126.5 × 205 mm, team logo; ours, MIT). Not referenced by `UNICORN_5.usd` yet | 0.6 MB |
 | `car/devices/mid360/patterns/mid360-real-centr.csv` | Mid-360 scan pattern (Livox, MIT; `LICENSE.livox`, `tools/make_mid360_pattern.py`) | 25 MB |
 | `hall_v2/hall_v2_flat.usda` | Digital twin v2 of the lab hall (Z up, metres, UsdPreviewSurface, curtains closed). Coordinates are in the hall floor frame F (z = 0 is the floor) | 2.2 MB |
 | `hall_v2/textures/` | Wall, floor, curtain, ceiling and screen textures (planar patches taken from video + hand-made patterns) | 4.6 MB (objects included) |

@@ -59,6 +59,7 @@ The lab hall from a lidar map and phone video: walls, floor, curtains, objects, 
 | `car/chassis/SRX/SRC_dw.usd`, `SRC_simple.usd` | 차대 (더블 위시본, 가벼운 슬라이더 차대) | 11 MB, 1.9 MB |
 | `car/materials/tire_compliant.usd` | 타이어 물리 재질 | 1 KB |
 | `car/devices/{cam,mid360,nuc}/*.usd` | 카메라, Mid-360, NUC 외형 (제조사 공개 CAD, `NOTICE.md`) | 15 MB |
+| `car/devices/detection_box/` | RoboRacer detection box (130 × 126.5 × 205 mm, 팀 로고; 우리 것, MIT). 아직 `UNICORN_5.usd`가 참조하지 않음 | 0.6 MB |
 | `car/devices/mid360/patterns/mid360-real-centr.csv` | Mid-360 스캔 패턴 (Livox, MIT; `LICENSE.livox`, `tools/make_mid360_pattern.py`) | 25 MB |
 | `hall_v2/hall_v2_flat.usda` | 실험 홀의 디지털 트윈 v2 (Z 위, m 단위, UsdPreviewSurface, 커튼 닫힘). 좌표는 홀 바닥 좌표계 F (z = 0이 바닥) | 2.2 MB |
 | `hall_v2/textures/` | 벽, 바닥, 커튼, 천장, 스크린 텍스처 (영상에서 뽑은 평면 패치 + 손으로 만든 무늬) | 4.6 MB (물체 포함) |
