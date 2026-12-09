@@ -1,0 +1,272 @@
+{
+ "room": "room_i104",
+ "source": "MID360_See3CAM hmcl104_1126_1 map (20 mm), sim2real scripts/room/room_frame.py + room_shell.py (2026-11-26)",
+ "frame": {
+  "map_to_room": [
+   [
+    0.999988,
+    0.004339,
+    -0.002284,
+    0.0
+   ],
+   [
+    -0.004387,
+    0.999761,
+    -0.021431,
+    0.0
+   ],
+   [
+    0.00219,
+    0.02144,
+    0.999768,
+    0.093263
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "yaw_refine_deg": 1.53,
+  "note": "room frame = map levelled (floor z 0, tilt 1.24 deg removed), turned by 0.25 + 1.53 deg so the walls run along x and y"
+ },
+ "polygon": [
+  [
+   -3.531,
+   -17.348
+  ],
+  [
+   9.076,
+   -17.348
+  ],
+  [
+   9.076,
+   4.458
+  ],
+  [
+   5.326,
+   4.458
+  ],
+  [
+   5.326,
+   11.733
+  ],
+  [
+   -3.531,
+   11.733
+  ]
+ ],
+ "walls": [
+  {
+   "name": "S",
+   "axis": "y",
+   "side": "min",
+   "pos": -17.348,
+   "rms_cm": 0.82
+  },
+  {
+   "name": "E",
+   "axis": "x",
+   "side": "max",
+   "pos": 9.076,
+   "rms_cm": 1.84
+  },
+  {
+   "name": "NOTCH",
+   "axis": "y",
+   "side": "max",
+   "pos": 4.458,
+   "rms_cm": 0.97
+  },
+  {
+   "name": "EN",
+   "axis": "x",
+   "side": "max",
+   "pos": 5.326,
+   "rms_cm": 0.78
+  },
+  {
+   "name": "N",
+   "axis": "y",
+   "side": "max",
+   "pos": 11.733,
+   "rms_cm": 0.72
+  },
+  {
+   "name": "W",
+   "axis": "x",
+   "side": "min",
+   "pos": -3.531,
+   "rms_cm": 1.88
+  }
+ ],
+ "wall_thickness": 0.2,
+ "wall_height": 4.537,
+ "ceiling_z": 4.537,
+ "pillars": [
+  {
+   "wall": "S",
+   "box": [
+    -3.6,
+    -3.35,
+    -17.348,
+    -16.678
+   ],
+   "src": "lidar: face 0.67 m inside the wall over 0.25 m, up to 2.58 m"
+  },
+  {
+   "wall": "S",
+   "box": [
+    4.9,
+    5.65,
+    -17.348,
+    -16.818
+   ],
+   "src": "lidar: face 0.53 m inside the wall over 0.75 m, up to 2.53 m"
+  },
+  {
+   "wall": "E",
+   "box": [
+    8.446,
+    9.076,
+    -3.55,
+    -3.05
+   ],
+   "src": "lidar: face 0.63 m inside the wall over 0.50 m, up to 2.46 m"
+  },
+  {
+   "wall": "EN",
+   "box": [
+    4.856,
+    5.326,
+    11.35,
+    11.6
+   ],
+   "src": "lidar: face 0.47 m inside the wall over 0.25 m, up to 2.48 m"
+  },
+  {
+   "wall": "N",
+   "box": [
+    5.0,
+    5.25,
+    11.183,
+    11.733
+   ],
+   "src": "lidar: face 0.55 m inside the wall over 0.25 m, up to 2.49 m"
+  },
+  {
+   "wall": "W",
+   "box": [
+    -3.531,
+    -3.241,
+    -17.3,
+    -16.8
+   ],
+   "src": "lidar: face 0.29 m inside the wall over 0.50 m, up to 2.57 m"
+  },
+  {
+   "wall": "W",
+   "box": [
+    -3.531,
+    -3.221,
+    -10.8,
+    -9.55
+   ],
+   "src": "lidar: face 0.31 m inside the wall over 1.25 m, up to 2.54 m"
+  },
+  {
+   "wall": "W",
+   "box": [
+    -3.531,
+    -3.221,
+    -3.55,
+    -2.3
+   ],
+   "src": "lidar: face 0.31 m inside the wall over 1.25 m, up to 2.52 m"
+  },
+  {
+   "wall": "W",
+   "box": [
+    -3.531,
+    -3.001,
+    3.95,
+    4.7
+   ],
+   "src": "lidar: face 0.53 m inside the wall over 0.75 m, up to 2.48 m"
+  },
+  {
+   "wall": "W",
+   "box": [
+    -3.531,
+    -3.221,
+    11.2,
+    11.7
+   ],
+   "src": "lidar: face 0.31 m inside the wall over 0.50 m, up to 2.49 m"
+  },
+  {
+   "wall": "interior",
+   "box": [
+    4.85,
+    5.79,
+    -3.23,
+    -2.37
+   ],
+   "src": "lidar: free-standing column, faces p1/p99 of the 1.5-2.6 m points, reaches the ceiling (3.2-4.5 m points)"
+  },
+  {
+   "wall": "interior",
+   "box": [
+    4.83,
+    5.82,
+    -10.39,
+    -9.57
+   ],
+   "src": "lidar: free-standing column (seen from 7 m and more), p1/p99 of the 1.5-2.6 m points, reaches the ceiling"
+  },
+  {
+   "wall": "NOTCH",
+   "box": [
+    4.87,
+    5.326,
+    3.94,
+    4.8
+   ],
+   "src": "lidar: column at the inner corner (faces x 4.87, y 3.94 at all heights 0.5-4.4 m; north face to y 4.8)"
+  },
+  {
+   "wall": "NOTCH",
+   "box": [
+    5.326,
+    6.03,
+    3.94,
+    4.458
+   ],
+   "src": "lidar: the same column, east part along the notch wall (face y 3.94 to x 6.03)"
+  }
+ ],
+ "openings": [
+  {
+   "wall": "N",
+   "span": [
+    2.75,
+    4.25
+   ],
+   "height": 2.1,
+   "src": "lidar: points beyond the wall (corridor), nothing inside above 0.6 m; door height assumed"
+  }
+ ],
+ "floor": {
+  "flatness_cm_p5_p95": [
+   -1.09,
+   1.2
+  ],
+  "material": "grey epoxy (frames)"
+ },
+ "not_modelled": [
+  "ceiling services (beams, ventilation ducts, pipes, trays at 3.1-4.5 m): a flat slab at ceiling_z instead",
+  "south-east opening of the east wall (y -17.3 .. -13.55, points beyond): closed wall",
+  "windows, doors other than the north doorway"
+ ]
+}

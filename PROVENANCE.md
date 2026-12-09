@@ -21,6 +21,9 @@
 | `car/devices/mid360/patterns/mid360-real-centr.csv` | Mid-360 스캔 패턴 80만 광선 | 공개 데이터 (Livox, MIT) | Livox-SDK/livox_laser_simulation `scan_mode/mid360.csv`(sha256 aa1fc08b…)의 방위각 − 180°. `tools/make_mid360_pattern.py`가 바이트까지 같은 파일을 만든다. 같은 파일이 github.com/fratopa/Mid360_simulation_plugin에 라이선스 없이 있고, 원래 저장소의 첫 커밋(50e2d80)이 그쪽에서 가져왔다 |
 | `car/devices/mid360/patterns/LICENSE.livox` | 위 데이터의 MIT 라이선스 전문 | 공개 | github.com/Livox-SDK/livox_laser_simulation `LICENSE` |
 
+| `car/chassis/carbon/carbon.usda`, `carbon_visuals.usda`, `textures/` | 카본 플레이트 차(2026-11-25): 관절 차 11 몸체, 메시, 절차 텍스처 | 우리가 만듦 + 우리 사진 | `tools/carbon/`의 스크립트로 만듦. 모양과 크기는 사용자가 찍은 부품 사진(무게, 자)에서 뽑음(사진은 저장소에 넣지 않음). 텍스처는 절차 생성(카본 능직, 가공 면, 모터 줄무늬). 제조사 CAD를 쓰지 않음(Traxxas Slash 4x4 부품의 모양은 우리 사진에서 잰 윗면 외곽). USD customData `licence = own work` |
+| `tools/carbon/parts/*.png`, `plate_outline.json`, `plate_features.json`, `parts/*.json` | 부품 사진의 조각과 외곽 | 우리 사진 | 사용자 사진(2026-11-25)을 자른 것. 사람·얼굴·위치 정보 없음 |
+
 차에 Hokuyo 2D 라이다 메시는 없다(레이 캐스트 센서만). Orin, 배터리, VESC 메시도 이 묶음에 없다.
 
 ## hall_v2/ (홀 트윈 v2)
@@ -37,8 +40,21 @@
 | `hall_v2/assets/*/*_tris.npz`, `hall_v2/hall_v2_flat_raycast.npz` | 우리가 만듦 | `hall_v2_assets.py`, `b2_hall_v2.py`가 쓴 삼각형 |
 | `hall_v2/hall_v2_layout.json`, `hall_v2/assets/assets.json` | 우리가 만듦 | `scripts/scene/hall_v2_layout.py` (연구실 내부 경로는 `<lab-internal>/<이름>`으로 바꿈) |
 
+## room_i104/ (연구실 I104호 트윈, 2026-11-26)
+
+내려받은 것은 없다. 모양은 2026-11-26 I104호를 걸으며 만든 MID-360 지도(데이터셋의 bag에서 만든 pcd, 20 mm)에서,
+물체의 종류는 같은 bag의 카메라 프레임을 눈으로 보고 정했다. 바닥 텍스처는 bag 프레임의 바닥 조각(사람 없는 부분만)에서, 나머지 텍스처는 스크립트가 만든 무늬다. 실차 원본 데이터, 경로, 사람 이름은 넣지 않았다.
+
+| 파일 | 분류 | 근거 |
+|---|---|---|
+| `room_i104/room_i104_flat.usda` | 우리가 만듦 | Blender 5.2.4에서 `tools/room_i104/build_room.py`(바닥, 벽, 기둥, 문, 천장 판, 형광등). 치수는 `room_i104_spec.json`. USD customLayerData `licence = "own work (MIT, ...)"` |
+| `room_i104/objects/*/*.usda` | 우리가 만듦 | `tools/room_i104/build_objects.py`: 종류별 단순 모델(책상 줄, 캐비닛, 선반, 상자 더미, 덕트 롤, 바닥 덕트), 크기·위치는 지도에 맞춘 값(`room_i104_objects.json`) |
+| `room_i104/room_i104_spec.json`, `room_i104/room_i104_objects.json` | 우리가 만듦 | `sim2real`의 `scripts/room/room_frame.py`, `room_shell.py`, `room_objects.py`, `room_objects_fit.py`, 손으로 쓴 목록 `scripts/room/rooms/i104_walls.json`, `i104_objects.json` |
+| `room_i104/textures/floor_photo_*.png`, `tools/room_i104/textures/floor_photo_*.png` | 우리 영상 | 같은 bag의 카메라 프레임에서 바닥만 보이는 조각 5개(`tools/room_i104/floor_photo.json`)를 조명을 빼고 이어 붙인 4 m 타일. `sim2real`의 `scripts/room/floor_texture.py`, `scripts/room/rooms/i104_floor_crops.json`. 사람·글자 없음 |
+| 그 밖의 `room_i104/textures/*.png`, `room_i104/objects/textures/*.png`, `tools/room_i104/textures/*.png` | 우리가 만듦 (절차적) | `tools/room_i104/make_textures.py`(numpy 잡음, 줄무늬). 색은 프레임을 보고 어림한 값(회색 카드 없음) |
+
 ## 그 밖
 
 | 파일 | 분류 | 근거 |
 |---|---|---|
-| `tools/make_mid360_pattern.py`, `make_manifest.sh`, `make_archive.sh`, `README.md`, `NOTICE.md`, `PROVENANCE.md`, `MANIFEST.sha256`, `VERSION` | 우리가 만듦 | 이 저장소 |
+| `tools/make_mid360_pattern.py`, `tools/room_i104/*.py`, `make_manifest.sh`, `make_archive.sh`, `README.md`, `NOTICE.md`, `PROVENANCE.md`, `MANIFEST.sha256`, `VERSION` | 우리가 만듦 | 이 저장소 |

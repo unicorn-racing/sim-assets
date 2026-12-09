@@ -1,0 +1,62 @@
+{
+ "median_colour_srgb": [
+  0.4863,
+  0.4902,
+  0.4667
+ ],
+ "tile_m": 4.0,
+ "size": 2048,
+ "crops": [
+  {
+   "frame": "f_065.25.jpg",
+   "box": [
+    0,
+    720,
+    420,
+    420
+   ],
+   "light_reflection_share": 0.094
+  },
+  {
+   "frame": "f_010.04.jpg",
+   "box": [
+    150,
+    860,
+    320,
+    320
+   ],
+   "light_reflection_share": 0.048
+  },
+  {
+   "frame": "f_200.72.jpg",
+   "box": [
+    0,
+    520,
+    480,
+    480
+   ],
+   "light_reflection_share": 0.064
+  },
+  {
+   "frame": "f_025.09.jpg",
+   "box": [
+    0,
+    0,
+    380,
+    380
+   ],
+   "light_reflection_share": 0.078
+  },
+  {
+   "frame": "f_065.25.jpg",
+   "box": [
+    420,
+    900,
+    260,
+    260
+   ],
+   "light_reflection_share": 0.0
+  }
+ ],
+ "seed": 0
+}
