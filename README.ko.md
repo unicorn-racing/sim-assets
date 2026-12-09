@@ -66,8 +66,11 @@ The lab hall from a lidar map and phone video: walls, floor, curtains, objects, 
 | `hall_v2/assets/<물체>/` | 문, 화이트보드, 둥근 탁자, 소화기, 조명, 스크린 케이스, 무대 계단 USD + 텍스처 + 레이 캐스트용 삼각형(`*_tris.npz`) | |
 | `hall_v2/hall_v2_flat_raycast.npz` | 홀 메시의 삼각형과 부품 이름 (트랙 배치를 검사할 때 CPU로 씀) | 0.2 MB |
 | `hall_v2/hall_v2_layout.json` | 홀의 치수와 물체 배치 (트랙 배치 도구가 방 좌표계를 읽음) | 0.4 MB |
+| `room_i104/room_i104_flat.usda` | 연구실 I104호 트윈 (12.6 × 29.1 m, L자, 천장 4.54 m). 벽·바닥·기둥은 라이다 지도에서, 바닥 텍스처는 bag 카메라 프레임에서, 가구는 종류별 단순 모델 | |
+| `room_i104/room_i104_spec.json`, `room_i104_objects.json` | 방의 벽·기둥·문 치수, 물체 목록(종류, 중심, 크기, 덕트 중심선) | |
+| `car/chassis/carbon/` | 카본 플레이트 차 (관절 차 11 몸체; 메시와 텍스처는 우리 부품 사진에서) | 8.6 MB |
 
-모두 합쳐 61 MB(에셋 파일 84개), 릴리스 묶음(`tar.zst`)은 15.5 MB다. git LFS 없이 일반 git으로 둔다.
+모두 합쳐 약 70 MB(에셋 파일 약 130개; room_i104와 카본 차를 더하기 전 0.1.1-beta는 61 MB, 84개, 릴리스 묶음 `tar.zst` 15.5 MB)다. git LFS 없이 일반 git으로 둔다.
 
 차의 설정(치수, 구동기, 센서 장착)은 `sim`의 `unicorn_sim/vehicles/`에 있고, USD는 `unicorn_sim.paths.car_usd()`로 이 묶음에서 찾는다.
 덕트 트랙은 코드가 메시를 만들고(`sim`의 `unicorn_sim/worlds/duct/`), 덕트 천 무늬 두 장도 코드와 함께 있다.

@@ -1,0 +1,192 @@
+#usda 1.0
+(
+    customLayerData = {
+        string licence = "own work (MIT, UNICORN Racing (HMCLab, UNIST))"
+        string source = "sim-assets tools/room_i104/build_objects.py from the lidar fit (objects.json)"
+    }
+    defaultPrim = "unit_sw"
+    doc = "Blender v5.2.4 LTS"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "unit_sw"
+{
+    custom string userProperties:blender:object_name = "unit_sw"
+
+    def Xform "visual"
+    {
+        custom string userProperties:blender:object_name = "visual"
+
+        def Xform "unit_sw_plinth"
+        {
+            custom string userProperties:blender:object_name = "unit_sw_plinth"
+
+            def Mesh "unit_sw_plinth" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-1.02, -0.52, 0), (1.02, 0.52, 0.1)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 2, 3, 1, 4, 5, 7, 6, 0, 1, 5, 4, 2, 6, 7, 3, 0, 4, 6, 2, 1, 3, 7, 5]
+                rel material:binding = </unit_sw/visual/_materials/plinth>
+                normal3f[] normals = [(1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-1.02, -0.52, 0), (-1.02, -0.52, 0.1), (-1.02, 0.52, 0), (-1.02, 0.52, 0.1), (1.02, -0.52, 0), (1.02, -0.52, 0.1), (1.02, 0.52, 0), (1.02, 0.52, 0.1)]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "unit_sw_plinth"
+            }
+        }
+
+        def Xform "unit_sw_unit_dark"
+        {
+            custom string userProperties:blender:object_name = "unit_sw_unit_dark"
+
+            def Mesh "unit_sw_unit_dark" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-0.95, 0.55, 1.4663), (0.95, 0.56, 1.7329)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 2, 3, 1, 4, 5, 7, 6, 0, 1, 5, 4, 2, 6, 7, 3, 0, 4, 6, 2, 1, 3, 7, 5]
+                rel material:binding = </unit_sw/visual/_materials/unit_dark>
+                normal3f[] normals = [(0.99999994, 0, 0), (0.99999994, 0, 0), (0.99999994, 0, 0), (0.99999994, 0, 0), (-0.99999994, 0, 0), (-0.99999994, 0, 0), (-0.99999994, 0, 0), (-0.99999994, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.95, 0.55, 1.4663), (-0.95, 0.55, 1.7329), (-0.95, 0.56, 1.4663), (-0.95, 0.56, 1.7329), (0.95, 0.55, 1.4663), (0.95, 0.55, 1.7329), (0.95, 0.56, 1.4663), (0.95, 0.56, 1.7329)]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "unit_sw_unit_dark"
+            }
+        }
+
+        def Xform "unit_sw_unit_white"
+        {
+            custom string userProperties:blender:object_name = "unit_sw_unit_white"
+
+            def Mesh "unit_sw_unit_white" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-1.05, -0.55, 0.1), (1.05, 0.56, 2.666)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 2, 3, 1, 4, 5, 7, 6, 0, 1, 5, 4, 2, 6, 7, 3, 0, 4, 6, 2, 1, 3, 7, 5, 8, 10, 11, 9, 12, 13, 15, 14, 8, 9, 13, 12, 10, 14, 15, 11, 8, 12, 14, 10, 9, 11, 15, 13]
+                rel material:binding = </unit_sw/visual/_materials/unit_white>
+                normal3f[] normals = [(1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 0, 0.99999994), (0, 0, 0.99999994), (0, 0, 0.99999994), (0, 0, 0.99999994), (0, 0, -0.99999994), (0, 0, -0.99999994), (0, 0, -0.99999994), (0, 0, -0.99999994), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-1.05, -0.55, 0.1), (-1.05, -0.55, 2.666), (-1.05, 0.55, 0.1), (-1.05, 0.55, 2.666), (1.05, -0.55, 0.1), (1.05, -0.55, 2.666), (1.05, 0.55, 0.1), (1.05, 0.55, 2.666), (-0.95, 0.55, 0.2), (-0.95, 0.55, 1.333), (-0.95, 0.56, 0.2), (-0.95, 0.56, 1.333), (0.95, 0.55, 0.2), (0.95, 0.55, 1.333), (0.95, 0.56, 0.2), (0.95, 0.56, 1.333)]
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "unit_sw_unit_white"
+            }
+        }
+
+        def Scope "_materials"
+        {
+            def Material "plinth" (
+                prepend apiSchemas = ["ColorSpaceAPI"]
+            )
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+                token outputs:surface.connect = </unit_sw/visual/_materials/plinth/Principled_BSDF.outputs:surface>
+                custom string userProperties:blender:data_name = "plinth"
+
+                def Shader "Principled_BSDF"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    float inputs:clearcoat = 0
+                    float inputs:clearcoatRoughness = 0.03
+                    color3f inputs:diffuseColor = (0.12, 0.12, 0.13)
+                    float inputs:ior = 1.5
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.7
+                    float inputs:specular = 0.5
+                    token outputs:surface
+                }
+            }
+
+            def Material "unit_dark" (
+                prepend apiSchemas = ["ColorSpaceAPI"]
+            )
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+                token outputs:surface.connect = </unit_sw/visual/_materials/unit_dark/Principled_BSDF.outputs:surface>
+                custom string userProperties:blender:data_name = "unit_dark"
+
+                def Shader "Principled_BSDF"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    float inputs:clearcoat = 0
+                    float inputs:clearcoatRoughness = 0.03
+                    color3f inputs:diffuseColor = (0.1, 0.1, 0.11)
+                    float inputs:ior = 1.5
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.5
+                    float inputs:specular = 0.5
+                    token outputs:surface
+                }
+            }
+
+            def Material "unit_white" (
+                prepend apiSchemas = ["ColorSpaceAPI"]
+            )
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+                token outputs:surface.connect = </unit_sw/visual/_materials/unit_white/Principled_BSDF.outputs:surface>
+                custom string userProperties:blender:data_name = "unit_white"
+
+                def Shader "Principled_BSDF"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    float inputs:clearcoat = 0
+                    float inputs:clearcoatRoughness = 0.03
+                    color3f inputs:diffuseColor = (0.86, 0.86, 0.84)
+                    float inputs:ior = 1.5
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.4
+                    float inputs:specular = 0.5
+                    token outputs:surface
+                }
+            }
+        }
+    }
+
+    def Xform "collision"
+    {
+        custom string userProperties:blender:object_name = "collision"
+
+        def Xform "unit_sw_col"
+        {
+            custom string userProperties:blender:object_name = "unit_sw_col"
+
+            def Mesh "unit_sw_col" (
+                active = true
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-1.05, -0.55, 0), (1.05, 0.55, 2.666)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 2, 3, 1, 4, 5, 7, 6, 0, 1, 5, 4, 2, 6, 7, 3, 0, 4, 6, 2, 1, 3, 7, 5, 8, 10, 11, 9, 12, 13, 15, 14, 8, 9, 13, 12, 10, 14, 15, 11, 8, 12, 14, 10, 9, 11, 15, 13]
+                normal3f[] normals = [(1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 0, 0.99999994), (0, 0, 0.99999994), (0, 0, 0.99999994), (0, 0, 0.99999994), (0, 0, -0.99999994), (0, 0, -0.99999994), (0, 0, -0.99999994), (0, 0, -0.99999994)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token physics:approximation = "none"
+                point3f[] points = [(-1.02, -0.52, 0), (-1.02, -0.52, 0.1), (-1.02, 0.52, 0), (-1.02, 0.52, 0.1), (1.02, -0.52, 0), (1.02, -0.52, 0.1), (1.02, 0.52, 0), (1.02, 0.52, 0.1), (-1.05, -0.55, 0.1), (-1.05, -0.55, 2.666), (-1.05, 0.55, 0.1), (-1.05, 0.55, 2.666), (1.05, -0.55, 0.1), (1.05, -0.55, 2.666), (1.05, 0.55, 0.1), (1.05, 0.55, 2.666)]
+                uniform token purpose = "guide"
+                uniform token subdivisionScheme = "none"
+                custom string userProperties:blender:data_name = "unit_sw_col"
+            }
+        }
+    }
+}
+
