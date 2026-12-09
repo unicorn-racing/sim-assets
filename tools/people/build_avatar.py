@@ -1,4 +1,4 @@
-"""Blender: a rigged walking-person avatar (UsdSkel) from a height and clothing colours -> USD for unicorn_sim.worlds.people.
+"""Blender: a rigged walking-person avatar (UsdSkel) from a height and clothing colours -> USD for ur_isaac.worlds.people.
 
     $BL -b --factory-startup -P tools/people/build_avatar.py -- <spec.json> <out.usda>
 

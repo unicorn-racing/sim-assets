@@ -156,7 +156,7 @@ def tube(acc, pts2d, d, n=12, rib_tile=0.5):
 
 
 def capsules(pts2d, d, seg=0.3):
-    """Collision of a duct as sim's duct worlds (unicorn_sim/worlds/duct/geometry.py capsule_chain): capsules along the
+    """Collision of a duct as sim's duct worlds (ur_isaac/worlds/duct/geometry.py capsule_chain): capsules along the
     smoothed centre line every ~0.3 m, axis X turned by yaw, centre at z = d / 2. A triangle tube made the car bounce
     off and climb it (2026-11-26)."""
     P, _ = resample(chaikin(pts2d), seg)

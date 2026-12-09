@@ -1,7 +1,7 @@
 # 카본 플레이트 차 (`car/chassis/carbon/carbon.usda`) 만드는 법
 
 2026-11-25. 사용자가 보낸 부품 사진(각 사진에 무게 g, 옆에 자)으로 만든 차다. Traxxas Slash 4x4 구동계·서스펜션 부품을 연구실
-카본 플레이트에 얹은 차. 시뮬레이터 쪽 모듈은 `sim`의 `unicorn_sim/vehicles/UNICORN_carbon.py`(`--chassis carbon`).
+카본 플레이트에 얹은 차. 시뮬레이터 쪽 모듈은 `sim`의 `ur_isaac/vehicles/UNICORN_carbon.py`(`--chassis carbon`).
 
 ## 순서
 
