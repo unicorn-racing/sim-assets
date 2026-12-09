@@ -1,5 +1,5 @@
 """Blender: a scanned / generated person mesh (GLB, e.g. TRELLIS.2 from one photo, standing in a T pose) -> rigged UsdSkel
-avatar for unicorn_sim.worlds.people.
+avatar for ur_isaac.worlds.people.
 
     $BL -b --factory-startup -P tools/people/rig_scan_avatar.py -- <person.glb> <out_dir> --name <name> --height 1.92 \
         [--faces 60000] [--arm-hang-deg 8] [--lower-deg 75] [--shoulder-out 1.1] [--shoulder-down 0.05] [--no-heat]
@@ -11,7 +11,7 @@ avatar for unicorn_sim.worlds.people.
    hip, knee (0.285 H) and ankle (0.045 H) y; the arm line = the slice with the widest span; wrists = arm tips minus a
    hand (0.108 H); shoulders where the torso's half-width is at the arm line; elbows half-way; neck, head from the height
    (0.845 H, 0.905 H) at the head's centre; pelvis just above the crotch; spine, chest between. Same joint names as
-   build_avatar.py, so unicorn_sim.worlds.people drives it as it is.
+   build_avatar.py, so ur_isaac.worlds.people drives it as it is.
 3. Weights: Blender's bone heat (automatic weights) solved on a voxel remesh of the body (generated meshes are not
    closed: bone heat fails on them) and copied over; vertices still without a weight get two-nearest-segment weights. Then the
    arms are lowered (--lower-deg, 75) with the forearms twisted so the palms face the body (50 deg at the elbow, 40 at

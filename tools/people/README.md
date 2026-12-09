@@ -1,4 +1,4 @@
-# tools/people: 사람 아바타 (unicorn_sim.worlds.people 용)
+# tools/people: 사람 아바타 (ur_isaac.worlds.people 용)
 
 | 스크립트 | 무엇 |
 |---|---|

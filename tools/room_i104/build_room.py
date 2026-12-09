@@ -7,7 +7,7 @@ list (each object's own USD, made by build_objects.py into <out_dir>/objects/, r
 /root/visual/objects/<name>, its collision subtree under /root/collision/objects/<name>, translate centre + rotateZ yaw;
 with --ducts also the floor ducts as mapped on 2026-11-26 at the origin; by default the floor is clear, tracks are laid
 with --track as wanted). Layout of the USD as the hall worlds
-(unicorn_sim/worlds/hall): /root/visual (everything the cameras and the ray-cast lidars see, objects included),
+(ur_isaac/worlds/hall): /root/visual (everything the cameras and the ray-cast lidars see, objects included),
 /root/collision (static triangle meshes, purpose guide: floor_col, wall_*_col, pillar_*_col, the objects' own),
 /root/lights. metersPerUnit 1, Z up, UsdPreviewSurface (skill blender-usd-isaac). Writes <out>/room_i104_flat.usda.
 """

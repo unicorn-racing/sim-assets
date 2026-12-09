@@ -1,5 +1,5 @@
 """Blender + MPFB2: a person avatar from a phenotype, a height, clothing colours and face photos -> UsdSkel USD for
-unicorn_sim.worlds.people (walking NPC).
+ur_isaac.worlds.people (walking NPC).
 
     BLENDER_USER_RESOURCES=<folder with MPFB2 installed as extension user_default.mpfb> \
         $BL -b -P tools/people/build_mpfb_avatar.py -- <spec.json> <out_dir>
@@ -24,7 +24,7 @@ temples and ears and to the nape at the back, pushed out by thickness_m and clos
 the head). 5) Glasses: thin metal rims around the eyes, bridge and temples. 6) Face: the skin texture (body UV map) is
 the photo's skin colour, with the front photo projected onto the face: a 2-D affine map from the model's (y, z) of the
 landmarks (eye centres from MPFB's eye joints, nose tip = front-most head vertex near the middle, mouth = the lips' centroid, chin = lowest front point) to their pixels, weighted by how squarely each texel faces the camera. 7) USD export
-(UsdSkel) + a rest-pose SkelAnimation + customLayerData for unicorn_sim.worlds.people: joints (semantic names -> rest
+(UsdSkel) + a rest-pose SkelAnimation + customLayerData for ur_isaac.worlds.people: joints (semantic names -> rest
 positions), joint_map (USD joint -> semantic), capsules, arm_down_deg (the rig's arms are in an A pose).
 """
 import json

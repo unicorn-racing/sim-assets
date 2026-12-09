@@ -8,7 +8,7 @@
 
 <h1 align="center">sim-assets</h1>
 
-<p align="center"><b>The car, its sensors and the lab hall as USD, for racing-sim</b></p>
+<p align="center"><b>The car, its sensors and the lab hall as USD, for UR-Isaac</b></p>
 
 <p align="center">
   <img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-2ED47A?style=flat-square">
@@ -42,7 +42,7 @@ The lab hall from a lidar map and phone video: walls, floor, curtains, objects, 
 <td width="33%" valign="top">
 
 **📦 One archive**<br>
-<code>racing-sim fetch-assets</code> fetches, checks and unpacks a single release archive.
+<code>ur-isaac fetch-assets</code> fetches, checks and unpacks a single release archive.
 
 </td>
 </tr>
@@ -72,10 +72,12 @@ The lab hall from a lidar map and phone video: walls, floor, curtains, objects, 
 
 모두 합쳐 약 70 MB(에셋 파일 약 130개; room_i104와 카본 차를 더하기 전 0.1.1-beta는 61 MB, 84개, 릴리스 묶음 `tar.zst` 15.5 MB)다. git LFS 없이 일반 git으로 둔다.
 
-차의 설정(치수, 구동기, 센서 장착)은 `sim`의 `unicorn_sim/vehicles/`에 있고, USD는 `unicorn_sim.paths.car_usd()`로 이 묶음에서 찾는다.
-덕트 트랙은 코드가 메시를 만들고(`sim`의 `unicorn_sim/worlds/duct/`), 덕트 천 무늬 두 장도 코드와 함께 있다.
+차의 설정(치수, 구동기, 센서 장착)은 `sim`의 `ur_isaac/vehicles/`에 있고, USD는 `ur_isaac.paths.car_usd()`로 이 묶음에서 찾는다.
+덕트 트랙은 코드가 메시를 만들고(`sim`의 `ur_isaac/worlds/duct/`), 덕트 천 무늬 두 장도 코드와 함께 있다.
 
 ## 설치와 사용
+
+시뮬레이터를 불러오는 도구(`tools/people/`, `tools/room_i104/`, `tools/carbon/`)는 UR-Isaac(저장소 `ur-isaac`, 옛 `sim`) **0.2.0 이상**이 필요하다(`import ur_isaac`).
 
 ### 에이전트로
 
@@ -84,26 +86,26 @@ The lab hall from a lidar map and phone video: walls, floor, curtains, objects, 
 ```text
 https://github.com/unicorn-racing/sim-assets를 받아 README.ko.md를 읽어라.
 "설치와 사용 → 직접"대로 이 컴퓨터에 에셋을 받아라
-(racing-sim fetch-assets, 곧 sim/scripts/fetch_assets.sh).
+(ur-isaac fetch-assets, 곧 sim/scripts/fetch_assets.sh).
 그다음 묶음의 체크섬과 MANIFEST.sha256의 파일마다 확인이 통과했는지 보고,
 에셋을 어디에 풀었는지 알려 줘.
 릴리스 묶음이 어디 있는지 모르면 나에게 물어라.
 ```
 
-에이전트는 릴리스 묶음이 있는 폴더로 `racing-sim fetch-assets`를 돌린다.
+에이전트는 릴리스 묶음이 있는 폴더로 `ur-isaac fetch-assets`를 돌린다.
 묶음의 체크섬 확인과 파일마다의 `MANIFEST.sha256` 확인이 통과했는지,
-파일이 `~/.local/share/racing-sim/assets`(또는 `RACING_SIM_ASSETS`)에 있는지 본다.
+파일이 `~/.local/share/ur-isaac/assets`(또는 `UR_ISAAC_ASSETS`; UR-Isaac 0.2 전에는 `~/.local/share/racing-sim/assets`, `RACING_SIM_ASSETS`)에 있는지 본다.
 
 ### 직접
 
 사용자는 이 저장소를 직접 받지 않고, 릴리스 묶음 하나를 받는다.
 
 ```bash
-racing-sim fetch-assets <묶음이 있는 폴더 또는 host:폴더>     # = sim/scripts/fetch_assets.sh
+ur-isaac fetch-assets <묶음이 있는 폴더 또는 host:폴더>     # = sim/scripts/fetch_assets.sh
 ```
 
-`sim-assets-0.1.1-beta.tar.zst`와 `.sha256`을 복사하고, 묶음의 체크섬을 확인하고, `~/.local/share/racing-sim/assets`
-(또는 `RACING_SIM_ASSETS`)에 풀고, 파일마다 `MANIFEST.sha256`을 확인한다.
+`sim-assets-0.1.1-beta.tar.zst`와 `.sha256`을 복사하고, 묶음의 체크섬을 확인하고, `~/.local/share/ur-isaac/assets`
+(또는 `UR_ISAAC_ASSETS`)에 풀고, 파일마다 `MANIFEST.sha256`을 확인한다.
 
 ## 묶음 만들기 (관리자)
 
